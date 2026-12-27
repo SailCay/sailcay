@@ -37,6 +37,8 @@ export const en = {
     search: "Search products…",
     searchLabel: "Search",
     products: "products",
+    chatWhatsApp: "Chat on WhatsApp",
+    whatsappMessage: "Hello! I'd like to ask about your products.",
   },
   nav: {
     home: "Home",
@@ -102,6 +104,8 @@ export const en = {
     errorDefault: "Something went wrong. Please try again or email us directly.",
     required: "Please fill in your name, email and requirements.",
     emailInvalid: "Please enter a valid email address.",
+    whatsappHint:
+      "Prefer to chat? Send us your message on WhatsApp and we will reply within 1 business day.",
     sidebarTitle: "Inquiry List",
     sidebarEmpty: "Your inquiry list is empty",
     sidebarHint: "Add products you are interested in and send one RFQ.",

@@ -115,7 +115,7 @@ npx wrangler deploy
 
 | 修改内容 | 文件位置 |
 | --- | --- |
-| 品牌、联系邮箱、站点 URL、公告 | `store.config.ts` |
+| 品牌、联系邮箱、WhatsApp、站点 URL、公告 | `store.config.ts` |
 | 示例产品、分类、合集、FAQ、评价、博客、页面 | `src/data/demo-content.json` |
 | 引流链接 / UTM 目标 | `src/config/official.ts` |
 | 公共 UI 文案 | `src/i18n/en.ts` |
@@ -124,6 +124,10 @@ npx wrangler deploy
 | 图片 / Logo | `public/images/`、`public/logos/` |
 
 示例数据中的人物、公司、评价和产品描述均为**虚构示例内容**，用于真实业务前请替换。
+
+### 配置 WhatsApp 联系
+
+在 `store.config.ts` 的 `brand.whatsapp` 填入带国家区号的号码（如 `+86 138 0000 0000`，空格、`+`、`-` 均可）或完整的 `https://wa.me/...` 链接，重新构建后生效；留空则隐藏所有 WhatsApp 入口。配置后会在联系页、页脚、首页 CTA 和询盘页展示 WhatsApp 链接，并在全站右下角显示浮动聊天按钮，无需后端或第三方服务。
 
 ## 项目结构
 

@@ -1,0 +1,105 @@
+---
+import { getStoreSettings } from "@lib/store-settings";
+import { buildWhatsAppUrl } from "@lib/whatsapp";
+import { t } from "../../i18n";
+
+const settings = await getStoreSettings();
+const whatsappUrl = buildWhatsAppUrl(
+  settings.whatsapp,
+  t("common.whatsappMessage"),
+);
+---
+
+{
+  whatsappUrl && (
+    <a
+      class="whatsapp-float"
+      href={whatsappUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={t("common.chatWhatsApp")}
+      title={t("common.chatWhatsApp")}
+    >
+      <svg
+        width="22"
+        height="22"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M20 11.5a8 8 0 0 1-11.7 7.1L4 20l1.4-4.1A8 8 0 1 1 20 11.5Z" />
+        <path d="M9 8.5c.2-.4.7-.4 1 0l.8 1.6c.1.3.1.6-.1.8l-.5.5c.5.9 1.3 1.7 2.2 2.2l.5-.5c.2-.2.5-.2.8-.1l1.6.8c.4.2.4.8 0 1-.6.4-1.4.6-2.1.4-2.2-.5-4.2-2.5-4.7-4.7-.2-.7 0-1.5.5-2Z" />
+      </svg>
+      <span class="whatsapp-float__label">{t("common.chatWhatsApp")}</span>
+    </a>
+  )
+}
+
+<style>
+  .whatsapp-float {
+    position: fixed;
+    right: 1.1rem;
+    bottom: calc(1.1rem + env(safe-area-inset-bottom, 0px));
+    z-index: 45;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    width: 3.3rem;
+    height: 3.3rem;
+    padding: 0;
+    border: 1px solid #1faa53;
+    border-radius: 999px;
+    background: #25d366;
+    color: #0b1f14;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    box-shadow: 0 12px 30px -12px rgba(9, 13, 18, 0.55);
+    transition:
+      background-color 0.2s ease,
+      transform 0.2s ease;
+  }
+
+  .whatsapp-float:hover,
+  .whatsapp-float:focus-visible {
+    background: #1fbf5b;
+    transform: translateY(-2px);
+  }
+
+  .whatsapp-float__label {
+    display: none;
+    white-space: nowrap;
+  }
+
+  @media (min-width: 640px) {
+    .whatsapp-float {
+      width: auto;
+      height: auto;
+      min-height: 3.1rem;
+      padding: 0.7rem 1.1rem;
+    }
+
+    .whatsapp-float__label {
+      display: inline;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .whatsapp-float {
+      transition: none;
+    }
+
+    .whatsapp-float:hover,
+    .whatsapp-float:focus-visible {
+      transform: none;
+    }
+  }
+</style>

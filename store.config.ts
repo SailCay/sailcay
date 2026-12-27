@@ -21,6 +21,11 @@ const storeConfig = {
     contactEmail: "contact@sailcay.com",
     supportHours: "Mon–Sat, 9:00–18:00 (GMT+8)",
     phone: "",
+    /**
+     * WhatsApp contact. Accepts a phone number with country code in any
+     * format (e.g. "+86 138 0000 0000") or a full https://wa.me/... link.
+     * Leave empty to hide every WhatsApp entry point on the site.
+     */
     whatsapp: "",
     address: "",
     social: {

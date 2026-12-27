@@ -5,6 +5,7 @@ import {
   getStoreSettings,
   resolveContactInbox,
 } from "@lib/store-settings";
+import { buildWhatsAppUrl, whatsappDisplayLabel } from "@lib/whatsapp";
 import { t } from "../i18n";
 
 export const prerender = true;
@@ -12,6 +13,8 @@ export const prerender = true;
 const settings = await getStoreSettings();
 const contactEmail = resolveContactInbox(settings.contactEmail);
 const supportHours = settings.supportHours || "";
+const whatsappUrl = buildWhatsAppUrl(settings.whatsapp, t("common.whatsappMessage"));
+const whatsappLabel = whatsappDisplayLabel(settings.whatsapp, t("common.chatWhatsApp"));
 ---
 
 <Layout
@@ -40,16 +43,20 @@ const supportHours = settings.supportHours || "";
             <dt>{t("contact.email")}</dt>
             <dd><a href={`mailto:${contactEmail}`}>{contactEmail}</a></dd>
           </div>
-          {settings.phone && (
+          {settings.phone && settings.phone !== settings.whatsapp && (
             <div>
               <dt>{t("contact.phone")}</dt>
               <dd>{settings.phone}</dd>
             </div>
           )}
-          {settings.whatsapp && settings.whatsapp !== settings.phone && (
+          {whatsappUrl && (
             <div>
               <dt>WhatsApp</dt>
-              <dd>{settings.whatsapp}</dd>
+              <dd>
+                <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+                  {whatsappLabel}
+                </a>
+              </dd>
             </div>
           )}
           {settings.address && (
@@ -70,6 +77,16 @@ const supportHours = settings.supportHours || "";
           <a href="/inquiry" class="btn btn-primary w-full">
             {t("nav.getQuote")} <span aria-hidden="true">→</span>
           </a>
+          {whatsappUrl && (
+            <a
+              href={whatsappUrl}
+              class="btn contact-whatsapp-btn w-full"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {t("common.chatWhatsApp")} <span aria-hidden="true">→</span>
+            </a>
+          )}
         </div>
       </aside>
 
@@ -154,6 +171,17 @@ const supportHours = settings.supportHours || "";
     font-weight: 600;
     letter-spacing: -0.02em;
     color: var(--color-ink-on-dark);
+  }
+  .contact-whatsapp-btn {
+    margin-top: 0.65rem;
+    background: #25d366;
+    border-color: #1faa53;
+    color: #0b1f14;
+  }
+  .contact-whatsapp-btn:hover:not(:disabled) {
+    background: #1fbf5b;
+    border-color: #1fbf5b;
+    color: #0b1f14;
   }
   .contact-form-panel {
     padding: 1.5rem;

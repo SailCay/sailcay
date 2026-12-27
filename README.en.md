@@ -115,7 +115,7 @@ This is the SailCay lightweight storefront template. Tell me the final deployed 
 
 | What | Where |
 | --- | --- |
-| Brand, contact email, site URL, announcement | `store.config.ts` |
+| Brand, contact email, WhatsApp, site URL, announcement | `store.config.ts` |
 | Demo products, categories, collections, FAQs, testimonials, blog, pages | `src/data/demo-content.json` |
 | Lead-gen links / UTM destination | `src/config/official.ts` |
 | Shared UI copy | `src/i18n/en.ts` |
@@ -124,6 +124,10 @@ This is the SailCay lightweight storefront template. Tell me the final deployed 
 | Images / logos | `public/images/`, `public/logos/` |
 
 All people, companies, testimonials and product claims in the demo data are **fictional sample content** — replace them before using this project for a real business.
+
+### Configure WhatsApp contact
+
+Set `brand.whatsapp` in `store.config.ts` to a phone number with country code (e.g. `+86 138 0000 0000`; spaces, `+` and `-` are accepted) or a full `https://wa.me/...` link, then rebuild. Leave it empty to hide every WhatsApp entry point. When configured, WhatsApp links appear on the contact page, footer, home CTA and inquiry page, plus a floating chat button site-wide — no backend or third-party service required.
 
 ## Project structure
 

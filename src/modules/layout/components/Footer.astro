@@ -10,11 +10,14 @@ import {
   OFFICIAL_REPO_URL,
   OFFICIAL_SITE_URL_WITH_UTM,
 } from "@config/official";
+import { buildWhatsAppUrl, whatsappDisplayLabel } from "@lib/whatsapp";
 import { t } from "../../../i18n";
 
 const currentYear = new Date().getFullYear();
 
 const settings: StoreSettingsPublic = await getStoreSettings();
+const whatsappUrl = buildWhatsAppUrl(settings.whatsapp, t("common.whatsappMessage"));
+const whatsappLabel = whatsappDisplayLabel(settings.whatsapp, t("common.chatWhatsApp"));
 
 const socialLinks = socialLinksFromSettings(settings);
 const storeName = settings.storeName || DEFAULT_STORE_SETTINGS.storeName;
@@ -112,7 +115,17 @@ const companyLinks = [
           )
         }
         {
-          settings.phone && (
+          whatsappUrl && (
+            <li>
+              <span class="site-footer__label">WhatsApp</span>
+              <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+                {whatsappLabel}
+              </a>
+            </li>
+          )
+        }
+        {
+          settings.phone && settings.phone !== settings.whatsapp && (
             <li>
               <span class="site-footer__label">{t("footer.phone")}</span>
               <span>{settings.phone}</span>

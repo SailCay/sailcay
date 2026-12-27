@@ -1,6 +1,11 @@
 ---
 import { t } from "../../i18n";
 import { OFFICIAL_CONTACT_URL, OFFICIAL_DEMO_URL_WITH_UTM, OFFICIAL_SITE_URL_WITH_UTM } from "@config/official";
+import { getStoreSettings } from "@lib/store-settings";
+import { buildWhatsAppUrl } from "@lib/whatsapp";
+
+const settings = await getStoreSettings();
+const whatsappUrl = buildWhatsAppUrl(settings.whatsapp, t("common.whatsappMessage"));
 ---
 
 <div class="inquiry-layout" data-inquiry-page>
@@ -135,6 +140,16 @@ import { OFFICIAL_CONTACT_URL, OFFICIAL_DEMO_URL_WITH_UTM, OFFICIAL_SITE_URL_WIT
     This open-source edition is frontend-only. Inquiry delivery, the RFQ list and the admin inbox
     are included in SailCay Pro. This repository only provides the lightweight base frontend template.
   </p>
+  {whatsappUrl && (
+    <>
+      <p class="inquiry-success__body">{t("inquiry.whatsappHint")}</p>
+      <p class="inquiry-success__body">
+        <a class="btn btn-primary" href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+          {t("common.chatWhatsApp")} <span aria-hidden="true">→</span>
+        </a>
+      </p>
+    </>
+  )}
   <p class="inquiry-success__body">
     <a class="btn btn-primary" href={OFFICIAL_DEMO_URL_WITH_UTM} target="_blank" rel="noopener noreferrer">
       Try the full Pro demo →
