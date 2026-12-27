@@ -33,13 +33,13 @@
 
 ## 模板截图
 
-![SailCay 首页](docs/screenshots/home.webp)
+![SailCay 首页](docs/screenshots/home.webp?v=20261227)
 
 | 产品目录 | 产品详情 |
 | --- | --- |
-| ![产品目录](docs/screenshots/catalog.webp) | ![产品详情](docs/screenshots/product.webp) |
+| ![产品目录](docs/screenshots/catalog.webp?v=20261227) | ![产品详情](docs/screenshots/product.webp?v=20261227) |
 
-![RFQ 询盘清单](docs/screenshots/inquiry.webp)
+![RFQ 询盘清单](docs/screenshots/inquiry.webp?v=20261227)
 
 > 截图为 SailCay 模板页面示例（含示例数据）；本仓库提供同一套基础前台样式。
 
