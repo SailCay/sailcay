@@ -7,29 +7,29 @@
 */
 @theme {
   --font-sans:
-    "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "IBM Plex Sans", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
     "Helvetica Neue", Arial, sans-serif;
-  --font-display: "Archivo", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "IBM Plex Sans Condensed", "Archivo Narrow", "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --color-surface: #f4f1ea;
-  --color-surface-raised: #fbfaf7;
-  --color-surface-muted: #e9e5db;
-  --color-surface-dark: #11161c;
-  --color-surface-dark-2: #19212a;
-  --color-ink: #12171d;
-  --color-ink-soft: #515a65;
-  --color-ink-on-dark: #f2efe7;
-  --color-border: rgba(18, 23, 29, 0.14);
-  --color-brand: #12171d;
-  --color-brand-fg: #f4f1ea;
-  --color-accent: #f15a24;
-  --color-accent-strong: #d84816;
+  --color-surface: #f1f1ee;
+  --color-surface-raised: #ffffff;
+  --color-surface-muted: #e5e6e0;
+  --color-surface-dark: #141618;
+  --color-surface-dark-2: #1e2124;
+  --color-ink: #17191c;
+  --color-ink-soft: #5d6368;
+  --color-ink-on-dark: #f4f4f0;
+  --color-border: rgba(23, 25, 28, 0.16);
+  --color-brand: #17191c;
+  --color-brand-fg: #ffffff;
+  --color-accent: #17191c;
+  --color-accent-strong: #000000;
   --color-accent-fg: #ffffff;
-  --color-brand-alt: #1b2732;
-  --color-ok: #2f7d5b;
+  --color-brand-alt: #e4b100;
+  --color-ok: #1f7a4d;
 
-  --radius-pill: 999px;
+  --radius-pill: 0px;
   --page-width: 1280px;
 }
 
@@ -2140,4 +2140,295 @@
 
 .inquiry-drawer__continue:hover {
   color: var(--color-ink);
+}
+
+/* ---------------------------------------------------------------------------
+ * Hardware theme overrides — charcoal + safety yellow, square utility geometry
+ * --------------------------------------------------------------------------- */
+::selection {
+  background: #e4b100;
+  color: #17191c;
+}
+
+.eyebrow {
+  gap: 0;
+  padding: 0.22rem 0.52rem;
+  background: #17191c;
+  color: #f4cf45;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  display: none;
+}
+
+.eyebrow--ink {
+  background: #17191c;
+  color: #f4cf45;
+}
+
+.btn {
+  border-radius: 0;
+  font-weight: 600;
+}
+
+.btn-primary {
+  background: #17191c;
+  border-color: #17191c;
+  color: #fff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #000;
+  border-color: #000;
+  color: #fff;
+}
+
+.btn-secondary {
+  border-color: #17191c;
+  color: #17191c;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: #17191c;
+  color: #f4cf45;
+}
+
+.btn-on-dark {
+  background: #e4b100;
+  border-color: #e4b100;
+  color: #17191c;
+  font-weight: 700;
+}
+
+.btn-on-dark:hover:not(:disabled) {
+  background: #f4cf45;
+  border-color: #f4cf45;
+  color: #17191c;
+}
+
+.field-input {
+  border-radius: 0;
+  border-color: rgba(23, 25, 28, 0.25);
+  background: #fff;
+}
+
+.field-input:focus {
+  border-color: #17191c;
+  box-shadow: 0 0 0 3px rgba(228, 177, 0, 0.25);
+}
+
+.announcement-bar {
+  background: #17191c;
+  color: #f4f4f0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.site-header {
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 2px solid #17191c;
+}
+
+.site-nav__link {
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.site-nav__link::after {
+  height: 3px;
+  background: #e4b100;
+}
+
+.site-nav__link:hover,
+.site-nav__link:focus-visible {
+  color: #17191c;
+}
+
+.inquiry-trigger__count {
+  border-radius: 0;
+  background: #17191c;
+  color: #f4cf45;
+}
+
+.site-header__burger {
+  border-radius: 0;
+  border-color: #17191c;
+}
+
+.site-mobile-menu {
+  background: #f1f1ee;
+}
+
+.site-footer {
+  background: #141618;
+  border-top: 4px solid #e4b100;
+}
+
+.site-footer__logo-mark {
+  border-radius: 0;
+}
+
+.site-footer__title {
+  color: #f4cf45;
+}
+
+.site-footer__cta {
+  background: #e4b100;
+  border-color: #e4b100;
+  color: #17191c;
+  border-radius: 0;
+  font-weight: 700;
+}
+
+.site-footer__cta:hover:not(:disabled) {
+  background: #f4cf45;
+  border-color: #f4cf45;
+  color: #17191c;
+}
+
+.site-footer__list a:hover,
+.site-footer__admin:hover,
+.site-footer__social-link:hover {
+  color: #f4cf45;
+}
+
+.site-footer__social-link:hover {
+  border-color: #f4cf45;
+}
+
+.page-hero {
+  border-bottom: 4px solid #e4b100;
+}
+
+.page-hero .eyebrow {
+  background: #e4b100;
+  color: #17191c;
+}
+
+.page-hero::after {
+  background: radial-gradient(circle, rgba(228, 177, 0, 0.16), transparent 62%);
+}
+
+.page-hero__title {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 0.94;
+  text-transform: uppercase;
+}
+
+.page-hero__lede {
+  color: rgba(244, 244, 240, 0.8);
+}
+
+.blog-hero {
+  border-bottom: 4px solid #e4b100;
+}
+
+.blog-hero .blog-kicker {
+  color: #f4cf45;
+}
+
+.blog-hero__title {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 0.94;
+  text-transform: uppercase;
+}
+
+.blog-hero__lede {
+  color: rgba(244, 244, 240, 0.8);
+}
+
+.product-card {
+  border-radius: 0;
+  border-color: rgba(23, 25, 28, 0.14);
+  box-shadow: none;
+}
+
+.product-card:hover {
+  border-color: #17191c;
+  box-shadow: 5px 5px 0 #e4b100;
+  transform: none;
+}
+
+.product-card__title {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.product-card__media {
+  background: #e9eae5;
+}
+
+.tag {
+  border-radius: 0;
+}
+
+.tag--accent {
+  background: #17191c;
+  border-color: #17191c;
+  color: #f4cf45;
+}
+
+.chip {
+  border-radius: 0;
+}
+
+.chip:hover {
+  border-color: #17191c;
+  color: #17191c;
+}
+
+.chip--active {
+  background: #17191c;
+  border-color: #17191c;
+  color: #f4cf45;
+}
+
+.chip--active:hover {
+  color: #f4cf45;
+}
+
+.faq-accordion__icon {
+  border-radius: 0;
+}
+
+.testimonials__card {
+  border-radius: 0;
+}
+
+.testimonials__card::before {
+  color: #e4b100;
+  opacity: 0.5;
+}
+
+.inquiry-success {
+  border-top-color: #e4b100;
+}
+
+.inquiry-drawer__head {
+  border-bottom: 3px solid #e4b100;
+}
+
+.inquiry-drawer__kicker {
+  color: #f4cf45;
+}
+
+.inquiry-drawer__close:hover {
+  background: #e4b100;
+  border-color: #e4b100;
+  color: #17191c;
+}
+
+.inquiry-file:hover {
+  border-color: #17191c;
+  background: rgba(228, 177, 0, 0.08);
 }

@@ -8,7 +8,7 @@
 # SailCay
 
 <p align="center">
-  <a href="https://demo.sailcay.com/?style=industrial"><img alt="Live Demo" src="https://img.shields.io/badge/Live_Demo-demo.sailcay.com-2ea44f?style=flat-square"></a>
+  <a href="https://demo.sailcay.com/"><img alt="Live Demo" src="https://img.shields.io/badge/Live_Demo-demo.sailcay.com-2ea44f?style=flat-square"></a>
   <a href="./LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square"></a>
   <a href="https://github.com/SailCay/sailcay/issues"><img alt="PRs Welcome" src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square"></a>
 </p>
@@ -17,7 +17,7 @@
 
 **中文 | [English](./README.en.md)**
 
-**在线预览**：[https://demo.sailcay.com/?style=industrial](https://demo.sailcay.com/?style=industrial)
+**在线预览**：[https://demo.sailcay.com/](https://demo.sailcay.com/)
 
 ## 目录
 
@@ -45,7 +45,7 @@
 
 ## 包含什么
 
-- 工业编辑风响应式基础模板（Astro 组件 + 设计 tokens）
+- 五金工具风高对比响应式基础模板（炭黑 + 安全黄、方形高密度组件 + 设计 tokens）
 - 首页：Hero、产品预览、工厂实拍、分类、买家评价（示例数据）、博客
 - B2B 产品目录：全部产品、产品详情页、分类和合集
 - 客户端 RFQ 询盘清单（`localStorage`）以及静态联系 / 询盘演示表单

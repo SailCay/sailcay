@@ -1,6 +1,5 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import ProductPreview from "../modules/products/components/product-preview/ProductPreview.astro";
 import Testimonials from "@modules/common/Testimonials.astro";
 import { getStoreSettings } from "@lib/store-settings";
 import {
@@ -20,11 +19,9 @@ const storeSettings = await getStoreSettings();
 const allProducts = listProducts();
 const featured = [...allProducts]
   .sort((a, b) => Number(b.featured) - Number(a.featured))
-  .slice(0, 6);
-const heroProduct = featured[0];
-const heroImage = heroProduct
-  ? buildMediaUrl(heroProduct.thumbnail || heroProduct.images?.[0]?.url || "")
-  : "";
+  .slice(0, 4);
+const heroProduct = featured[0] ?? allProducts[0];
+const productCount = allProducts.length;
 
 const categoryList = listRootCategoriesForStorefront()
   .slice(0, 6)
@@ -55,1090 +52,525 @@ const testimonialList = listActiveTestimonials().map((t) => ({
 
 const siteOrigin = (Astro.site ?? new URL(publicConfig.site.url)).origin.replace(/\/$/, "");
 const homeJsonLd = [websiteLd(storeSettings, siteOrigin)];
-const productCount = allProducts.length;
 
-const tickerItems = [
-  "Factory-direct pricing",
-  "OEM / ODM customization",
-  "Strict quality control",
-  "Export-ready packaging",
-  "Global shipping support",
-  "Reply within 1 business day",
+const heroTicker = [
+  "HAND TOOLS",
+  "FASTENERS & DRIVE",
+  "POWER TOOL ACCESSORIES",
+  "TOOL STORAGE",
+  "OEM / ODM",
+  "PRIVATE LABEL",
+  "EXPORT PACKING",
+  "FACTORY STANDARD",
+];
+
+const specs = [
+  ["MOQ", "Flexible"],
+  ["Lead time", "20–40 days"],
+  ["Service", "OEM / ODM"],
 ];
 
 const steps = [
-  ["01", "Share your spec", "Send drawings, reference samples, target price, quantity and destination market."],
-  ["02", "Get a tailored quote", "We reply within 1 business day with pricing, MOQ, sample fee and lead time."],
-  ["03", "Approve the sample", "Pre-production samples confirm materials, function, logo and packaging."],
-  ["04", "Mass production & shipping", "In-line QC, pre-shipment inspection photos, export cartons and documents."],
+  ["01", "Send the reference", "Part number, drawing, sample or photo with requirements."],
+  ["02", "Technical review", "Confirm material, finish, tolerance and packaging."],
+  ["03", "Sample approval", "Physical sample and private-label artwork for sign-off."],
+  ["04", "Production & shipping", "Final inspection, pallets and export documents."],
 ];
+
+const capPoints = [
+  "Drawing, tolerance and finish review",
+  "Incoming material checks and in-process control",
+  "Pre-shipment inspection with photo records",
+  "Labels, barcodes and export cartons",
+];
+
+const capCards = [
+  ["MOQ", "Flexible by line"],
+  ["Lead time", "20–40 days"],
+  ["Documents", "Material & inspection records"],
+];
+
+const partCode = (index: number) => `HW-${String(index + 1).padStart(2, "0")}`;
 ---
 
 <Layout
   description={storeSettings.tagline || publicConfig.brand.tagline}
   jsonLd={homeJsonLd}
 >
-  <!-- Hero -->
-  <section class="hero">
-    <div class="hero__photo" aria-hidden="true"></div>
-    <div class="page-width hero__inner">
-      <div class="hero__copy">
-        <p class="eyebrow">OEM / ODM Manufacturing Partner</p>
-        <h1 class="hero__title">
-          Factory-direct goods,<br />
-          <span class="hero__title-accent">built to your spec.</span>
-        </h1>
-        <p class="hero__lede">{storeSettings.tagline}</p>
-        <div class="hero__actions">
-          <a class="btn btn-primary" href="/inquiry">{t("nav.getQuote")} <span aria-hidden="true">→</span></a>
-          <a class="btn hero__btn-ghost" href="/store">{t("nav.products")}</a>
+  <!-- Full-bleed video hero with quick part lookup -->
+  <section class="hw-hero">
+    <figure class="hw-hero__media" aria-hidden="true">
+      <video
+        class="hw-hero__video"
+        data-hw-hero-video
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        poster="/images/site/hero-tools-poster.webp"
+        tabindex="-1"
+      >
+        <source src="/videos/hardware-hero-720.mp4" type="video/mp4" />
+      </video>
+      <div class="hw-hero__shade"></div>
+    </figure>
+    <div class="page-width hw-hero__grid">
+      <div class="hw-hero__copy">
+        <p class="eyebrow">Hardware &amp; hand tools / OEM &amp; ODM supply</p>
+        <h1 class="hw-hero__title">Hardware that holds. <span>Specs that ship.</span></h1>
+        <p class="hw-hero__lede">{storeSettings.tagline}</p>
+        <div class="hw-actions">
+          <a class="btn hw-btn--yellow" href="/inquiry">{t("nav.getQuote")} <span aria-hidden="true">→</span></a>
+          <a class="btn hw-btn--ghost" href="/store">{t("nav.products")}</a>
         </div>
-        <ul class="hero__points">
-          <li><span>01</span>Factory-direct pricing</li>
-          <li><span>02</span>OEM / ODM customization</li>
-          <li><span>03</span>Reply within 1 business day</li>
-        </ul>
+        <dl class="hw-specs">
+          {specs.map(([label, value]) => (
+            <div><dt>{label}</dt><dd>{value}</dd></div>
+          ))}
+        </dl>
       </div>
 
-      <aside class="hero-panel" aria-label="Featured product">
-        <div class="hero-panel__head">
-          <span>RFQ / LATEST SPEC</span>
-          <span>OEM · ODM</span>
+      <div class="hw-finder">
+        <div class="hw-finder__bar">
+          <span class="hw-finder__dot" aria-hidden="true"></span>
+          <span>Quick part lookup</span>
+          <small>PART LOOKUP</small>
         </div>
-        <div class="hero-panel__media">
-          {heroImage ? (
-            <img src={heroImage} alt={heroProduct?.title ?? "Featured product"} width="800" height="600" loading="eager" fetchpriority="high" />
-          ) : (
-            <div class="hero-panel__fallback">Factory direct</div>
+        <div class="hw-finder__body">
+          <h2>Find a reference in seconds.</h2>
+          <p>Search by part number, material or category.</p>
+          <form class="hw-search" action="/store" method="get" role="search">
+            <label class="sr-only" for="hw-search-input">Search the catalog</label>
+            <input id="hw-search-input" type="search" name="q" placeholder="Part number, material or category…" autocomplete="off" />
+            <button type="submit" class="btn hw-search__btn">Search catalog <span aria-hidden="true">→</span></button>
+          </form>
+          {categoryList.length > 0 && (
+            <div class="hw-quick">
+              <span>Popular categories</span>
+              <div class="hw-quick__links">
+                {categoryList.slice(0, 4).map((cat) => (
+                  <a href={`/store/categories/${cat.slug}`}>{cat.title} <small>{cat.count}</small></a>
+                ))}
+              </div>
+            </div>
           )}
-          <span class="hero-panel__badge">{heroProduct?.category?.title ?? "Featured"}</span>
+          <div class="hw-finder__foot">
+            <span>Can't find the reference? Send it and we'll validate it.</span>
+            <a href="/inquiry">Send a parts list <span aria-hidden="true">→</span></a>
+          </div>
         </div>
-        <div class="hero-panel__body">
-          <div>
-            <p class="hero-panel__label">Featured product</p>
-            <h2 class="hero-panel__name">{heroProduct?.title ?? "Add your first product"}</h2>
-          </div>
-          <a
-            class="hero-panel__arrow"
-            href={heroProduct ? `/store/${heroProduct.slug}` : "/store"}
-            aria-label="View featured product"
-          >
-            ↗
-          </a>
-        </div>
-        <dl class="hero-panel__specs">
-          <div>
-            <dt>MOQ</dt>
-            <dd>{heroProduct?.moq ?? "Flexible"}</dd>
-          </div>
-          <div>
-            <dt>Lead time</dt>
-            <dd>{heroProduct?.leadTime ?? "On request"}</dd>
-          </div>
-          <div>
-            <dt>Catalog</dt>
-            <dd>{productCount} products</dd>
-          </div>
-        </dl>
-      </aside>
+      </div>
     </div>
   </section>
 
-  <!-- Capability ticker -->
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker__track">
-      {[0, 1].map((dup) => (
-        <div class="ticker__group">
-          {tickerItems.map((item) => (
-            <span class="ticker__item">
-              {item}
-              <span class="ticker__dot">◆</span>
-            </span>
-          ))}
+  <div class="hw-ticker" aria-hidden="true">
+    <div class="hw-ticker__track">
+      {[0, 1].map(() => (
+        <div class="hw-ticker__group">
+          {heroTicker.map((item) => <span>{item}</span>)}
         </div>
       ))}
     </div>
   </div>
 
-  <!-- Intro statement -->
-  <section class="page-width home-intro">
-    <div class="home-intro__head">
-      <p class="eyebrow eyebrow--ink">Why buyers work with us</p>
-      <h2 class="home-intro__title">
-        A manufacturing partner for buyers who care about specs, timelines and repeat orders.
-      </h2>
-    </div>
-    <div class="home-intro__side">
-      <p>
-        From sample approval to mass production, we keep specifications, quality and lead times
-        transparent — so your reorders arrive exactly like the first one.
-      </p>
-      <a class="home-link" href="/page/about">About our company <span aria-hidden="true">→</span></a>
-    </div>
-  </section>
-
-  <!-- Inside the factory photo mosaic -->
-  <section class="page-width home-gallery">
-    <div class="home-head">
-      <div>
-        <p class="eyebrow">Inside the factory</p>
-        <h2 class="home-title">Real people. Real production lines.</h2>
-      </div>
-      <a class="home-link" href="/page/about">About our factory <span aria-hidden="true">→</span></a>
-    </div>
-    <div class="photo-mosaic">
-      <figure class="photo-tile photo-tile--large">
-        <img src="/images/site/factory-floor.webp" alt="Row of CNC machines on our factory floor" width="1600" height="1000" loading="lazy" decoding="async" />
-        <figcaption>
-          <span>01 / Production floor</span>
-          <strong>In-house tooling &amp; assembly lines</strong>
-        </figcaption>
-      </figure>
-      <figure class="photo-tile">
-        <img src="/images/site/quality-control.webp" alt="Quality inspector measuring a steel part with a caliper" width="1200" height="900" loading="lazy" decoding="async" />
-        <figcaption>
-          <span>02 / Quality control</span>
-          <strong>Measured, inspected, documented</strong>
-        </figcaption>
-      </figure>
-      <figure class="photo-tile">
-        <img src="/images/site/warehouse-logistics.webp" alt="Warehouse team checking export cartons before shipment" width="1200" height="900" loading="lazy" decoding="async" />
-        <figcaption>
-          <span>03 / Export logistics</span>
-          <strong>Packed and checked for global shipping</strong>
-        </figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- Categories -->
+  <!-- Category index -->
   {categoryList.length > 0 && (
-    <section class="page-width home-section">
-      <div class="home-head">
+    <section class="page-width hw-section">
+      <div class="hw-section-head">
         <div>
-          <p class="eyebrow">01 / Product lines</p>
-          <h2 class="home-title">Browse by category</h2>
+          <p class="eyebrow">Product families</p>
+          <h2 class="hw-section-title">Browse the hardware range.</h2>
         </div>
-        <a class="home-link" href="/store">All products <span aria-hidden="true">→</span></a>
+        <p class="hw-section-hint">Core families for hardware stores, job sites and private-label tool lines.</p>
       </div>
-      <div class="cat-grid">
+      <div class="hw-cats">
         {categoryList.map((cat, i) => (
-          <a class="cat-card" href={`/store/categories/${cat.slug}`}>
-            <div class="cat-card__top">
-              <span class="cat-card__num">{String(i + 1).padStart(2, "0")}</span>
-              <span class="cat-card__count">{cat.count} {cat.count === 1 ? "product" : "products"}</span>
-            </div>
-            <h3 class="cat-card__title">{cat.title}</h3>
-            {cat.description && <p class="cat-card__desc">{cat.description}</p>}
-            <span class="cat-card__cta">Explore line <span class="cat-card__arrow" aria-hidden="true">→</span></span>
+          <a class="hw-cat" href={`/store/categories/${cat.slug}`}>
+            <span class="hw-cat__num">{String(i + 1).padStart(2, "0")}</span>
+            <h3>{cat.title}</h3>
+            {cat.description && <p>{cat.description}</p>}
+            <span class="hw-cat__foot">{cat.count} {cat.count === 1 ? "reference" : "references"} <i aria-hidden="true">→</i></span>
           </a>
         ))}
       </div>
     </section>
   )}
 
-  <!-- Featured products -->
-  <section class="page-width home-section">
-    <div class="home-head">
+  <!-- Product grid -->
+  <section class="page-width hw-section">
+    <div class="hw-section-head hw-section-head--row">
       <div>
-        <p class="eyebrow">02 / Featured products</p>
-        <h2 class="home-title">Ready for your next order</h2>
+        <p class="eyebrow">Ready to distribute</p>
+        <h2 class="hw-section-title">High-turnover hardware lines.</h2>
       </div>
-      <a class="home-link" href="/store">View all products <span aria-hidden="true">→</span></a>
+      <a class="hw-link" href="/store">View full catalog <span aria-hidden="true">→</span></a>
     </div>
     {featured.length > 0 ? (
-      <ul class="home-products">
-        {featured.map((product, index) => (
-          <li>
-            <ProductPreview
-              id={product.id}
-              slug={product.slug}
-              thumbnailUrl={product.thumbnail ? buildMediaUrl(product.thumbnail) : undefined}
-              imageUrl={product.images?.[0]?.url ? buildMediaUrl(product.images[0].url) : undefined}
-              title={product.title}
-              summary={product.summary}
-              moq={product.moq}
-              leadTime={product.leadTime}
-              priority={index < 3}
-              featured={product.featured === 1}
-            />
-          </li>
+      <div class="hw-products">
+        {featured.map((product, i) => (
+          <article class="hw-product">
+            <a class="hw-product__media" href={`/store/${product.slug}`}>
+              {product.thumbnail || product.images?.[0]?.url ? (
+                <img
+                  src={buildMediaUrl(product.thumbnail || product.images?.[0]?.url || "")}
+                  alt={product.title}
+                  width="800"
+                  height="600"
+                  loading="lazy"
+                />
+              ) : (
+                <span class="hw-product__placeholder">No image</span>
+              )}
+              <span class="hw-product__code">{partCode(i)}</span>
+            </a>
+            <div class="hw-product__body">
+              <span class="hw-product__cat">{product.category?.title ?? "Hardware"}</span>
+              <h3><a href={`/store/${product.slug}`}>{product.title}</a></h3>
+              <p>{product.summary}</p>
+              <dl class="hw-product__meta">
+                <div><dt>MOQ</dt><dd>{product.moq || "—"}</dd></div>
+                <div><dt>Lead time</dt><dd>{product.leadTime || "—"}</dd></div>
+              </dl>
+            </div>
+          </article>
         ))}
-      </ul>
+      </div>
     ) : (
-      <p class="home-empty">Products are coming soon. Edit src/data/demo-content.json to add your catalog.</p>
+      <p class="hw-empty">Add your first product in src/data/demo-content.json.</p>
     )}
   </section>
 
-  <!-- Capabilities / process -->
-  <section class="cap-section">
-    <div class="cap-section__photo" aria-hidden="true"></div>
-    <div class="page-width cap-grid">
-      <div class="cap-intro">
-        <p class="eyebrow">03 / How we work</p>
-        <h2 class="cap-title">From your spec to shipment, without the guesswork.</h2>
-        <p class="cap-copy">
-          One clear process, one point of contact. Share your target price and market requirements —
-          we will propose the most practical solution and keep every step visible.
-        </p>
-        <a class="btn btn-on-dark" href="/page/oem-odm">See our OEM / ODM process <span aria-hidden="true">→</span></a>
+  <!-- Dense spec matrix -->
+  {featured.length > 0 && (
+    <section class="page-width hw-section">
+      <div class="hw-section-head">
+        <div>
+          <p class="eyebrow">Specification matrix</p>
+          <h2 class="hw-section-title">Compare specs before you quote.</h2>
+        </div>
+        <p class="hw-section-hint">Key data for featured references; full spec sheets live on each product page.</p>
       </div>
-      <ol class="cap-steps">
-        {steps.map(([num, title, desc]) => (
-          <li class="cap-step">
-            <span class="cap-step__num">{num}</span>
-            <div>
-              <h3 class="cap-step__title">{title}</h3>
-              <p class="cap-step__desc">{desc}</p>
-            </div>
-          </li>
+      <div class="hw-table-wrap">
+        <table class="hw-table">
+          <caption class="sr-only">Specification matrix</caption>
+          <thead>
+            <tr>
+              <th scope="col">Part</th>
+              <th scope="col">Category</th>
+              <th scope="col">Material</th>
+              <th scope="col">MOQ</th>
+              <th scope="col">Lead time</th>
+            </tr>
+          </thead>
+          <tbody>
+            {featured.map((product, i) => (
+              <tr>
+                <th scope="row"><span>{partCode(i)}</span><a href={`/store/${product.slug}`}>{product.title}</a></th>
+                <td>{product.category?.title ?? "—"}</td>
+                <td>{product.material ?? "—"}</td>
+                <td>{product.moq ?? "—"}</td>
+                <td>{product.leadTime ?? "—"}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  )}
+
+  <!-- Capability dark band -->
+  <section class="hw-cap">
+    <div class="page-width hw-cap__grid">
+      <div class="hw-cap__copy">
+        <p class="eyebrow">Engineering &amp; documentation</p>
+        <h2 class="hw-cap__title">Drawings in. Cartons out.</h2>
+        <p>We work from your drawings, samples or standard references and keep every batch traceable from raw material to shipment.</p>
+        <ul class="hw-cap__points">
+          {capPoints.map((point) => <li><span aria-hidden="true">✓</span>{point}</li>)}
+        </ul>
+        <a class="btn hw-btn--yellow" href="/page/oem-odm">Talk to an engineer <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="hw-cap__cards">
+        {capCards.map(([label, value], i) => (
+          <div class="hw-cap__card">
+            <span>0{i + 1}</span>
+            <strong>{value}</strong>
+            <small>{label}</small>
+          </div>
         ))}
-      </ol>
+      </div>
     </div>
+  </section>
+
+  <!-- Process -->
+  <section class="page-width hw-section">
+    <div class="hw-section-head">
+      <div>
+        <p class="eyebrow">How we work</p>
+        <h2 class="hw-section-title">From drawing to your warehouse.</h2>
+      </div>
+    </div>
+    <ol class="hw-steps">
+      {steps.map(([num, title, desc]) => (
+        <li>
+          <span class="hw-steps__num">{num}</span>
+          <h3>{title}</h3>
+          <p>{desc}</p>
+        </li>
+      ))}
+    </ol>
   </section>
 
   <!-- Testimonials -->
   {testimonialList.length > 0 && (
-    <section class="page-width home-section">
-      <div class="home-head">
+    <section class="page-width hw-section">
+      <div class="hw-section-head">
         <div>
-          <p class="eyebrow">04 / Buyer feedback</p>
-          <h2 class="home-title">What our buyers say</h2>
+          <p class="eyebrow">Buyer feedback</p>
+          <h2 class="hw-section-title">What our buyers say.</h2>
         </div>
       </div>
       <Testimonials items={testimonialList} />
     </section>
   )}
 
-  <!-- Blog -->
+  <!-- Journal -->
   {recentPosts.length > 0 && (
-    <section class="page-width home-section">
-      <div class="home-head">
+    <section class="page-width hw-section">
+      <div class="hw-section-head hw-section-head--row">
         <div>
-          <p class="eyebrow">05 / Insights</p>
-          <h2 class="home-title">From the journal</h2>
+          <p class="eyebrow">Technical notes</p>
+          <h2 class="hw-section-title">Buyer guides for hardware sourcing.</h2>
         </div>
-        <a class="home-link" href="/blog">Read all posts <span aria-hidden="true">→</span></a>
+        <a class="hw-link" href="/blog">All notes <span aria-hidden="true">→</span></a>
       </div>
-      <div class="home-blog">
+      <div class="hw-docs">
+        <div class="hw-docs__head" aria-hidden="true">
+          <span>DOC</span>
+          <span>Technical note</span>
+          <span>Type</span>
+          <span>↗</span>
+        </div>
         {recentPosts.map((post, i) => (
-          <a class="home-blog-card" href={`/blog/${post.slug}`}>
-            <div class="home-blog-card__media">
-              {post.coverImage ? (
-                <img src={buildMediaUrl(post.coverImage)} alt={post.title} loading="lazy" />
-              ) : (
-                <span class="home-blog-card__index">{String(i + 1).padStart(2, "0")}</span>
-              )}
+          <a class="hw-doc" href={`/blog/${post.slug}`}>
+            <span class="hw-doc__code">TN-{String(i + 1).padStart(2, "0")}</span>
+            <div class="hw-doc__body">
+              <h3>{post.title}</h3>
+              {post.excerpt && <p>{post.excerpt}</p>}
             </div>
-            <div class="home-blog-card__body">
-              <h3 class="home-blog-card__title">{post.title}</h3>
-              {post.excerpt && <p class="home-blog-card__excerpt">{post.excerpt}</p>}
-              <span class="home-blog-card__link">Read article <span aria-hidden="true">→</span></span>
-            </div>
+            <span class="hw-doc__type">Buyer guide</span>
+            <span class="hw-doc__arrow" aria-hidden="true">→</span>
           </a>
         ))}
       </div>
     </section>
   )}
 
-  <!-- Bottom CTA -->
-  <section class="cta-section">
-    <div class="page-width cta-inner">
+  <!-- Yellow / charcoal CTA -->
+  <section class="hw-cta">
+    <div class="page-width hw-cta__inner">
       <div>
-        <p class="cta-kicker">Start a project</p>
-        <h2 class="cta-title">Have a product in mind?<br />Send us the specs.</h2>
-        <p class="cta-copy">
-          Tell us the product, quantity and customization you need — we will reply with pricing
-          and lead time within 1 business day.
-        </p>
+        <p class="hw-cta__kicker">Looking for a specific reference?</p>
+        <h2>Send your parts list.</h2>
+        <p>We reply with availability, MOQ and lead time within 1 business day.</p>
       </div>
-      <div class="cta-actions">
-        <a class="cta-btn" href="/inquiry">{t("nav.getQuote")} <span aria-hidden="true">→</span></a>
-        <a class="cta-mail" href={`mailto:${storeSettings.contactEmail}`}>{storeSettings.contactEmail}</a>
+      <div class="hw-cta__side">
+        <a class="btn hw-btn--yellow" href="/inquiry">{t("nav.getQuote")} <span aria-hidden="true">→</span></a>
+        <a class="hw-cta__mail" href={`mailto:${storeSettings.contactEmail}`}>{storeSettings.contactEmail}</a>
       </div>
     </div>
   </section>
 </Layout>
 
+<script>
+  const heroVideo = document.querySelector<HTMLVideoElement>("[data-hw-hero-video]");
+  if (heroVideo) {
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const syncPlayback = () => {
+      if (reduceMotion.matches) {
+        heroVideo.pause();
+        heroVideo.currentTime = 0;
+      } else {
+        void heroVideo.play().catch(() => {});
+      }
+    };
+    syncPlayback();
+    reduceMotion.addEventListener?.("change", syncPlayback);
+  }
+</script>
+
 <style>
-  /* ---------- Hero ---------- */
-  .hero {
-    position: relative;
-    overflow: hidden;
-    background: var(--color-surface-dark);
-    color: var(--color-ink-on-dark);
-    padding: 3.5rem 0 4.25rem;
-  }
-  .hero::after {
-    content: "";
+  .hw-hero { position: relative; display: flex; align-items: center; min-height: clamp(35rem, 58vw, 46rem); overflow: hidden; background: #111315; color: #f4f4f0; }
+  .hw-hero__media { position: absolute; inset: 0; margin: 0; }
+  .hw-hero__video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 54%; filter: contrast(1.05) saturate(.9); }
+  .hw-hero__shade {
     position: absolute;
     inset: 0;
-    background-image:
-      linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
-    background-size: 64px 64px;
-    mask-image: radial-gradient(120% 90% at 72% 42%, #000 0%, transparent 72%);
-    pointer-events: none;
-  }
-  .hero__photo {
-    position: absolute;
-    inset: 0 0 0 38%;
-    background: url("/images/site/hero-sparks.webp") center / cover no-repeat;
-    opacity: 0.42;
-    filter: grayscale(0.25) contrast(1.05);
-    mask-image: linear-gradient(to right, transparent 0%, #000 42%);
-    pointer-events: none;
-  }
-  .hero__inner {
-    position: relative;
-    z-index: 2;
-    display: grid;
-    gap: 3rem;
-    align-items: center;
-  }
-  @media (min-width: 980px) {
-    .hero__inner {
-      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
-      gap: 4rem;
-    }
-  }
-  .hero__copy .eyebrow {
-    color: #ff7a45;
-  }
-  .hero__title {
-    margin: 1.4rem 0 0;
-    font-family: var(--font-display);
-    font-size: clamp(2.85rem, 6.4vw, 5.6rem);
-    font-weight: 800;
-    letter-spacing: -0.045em;
-    line-height: 0.94;
-    color: var(--color-ink-on-dark);
-  }
-  .hero__title-accent {
-    color: #ff6a2b;
-  }
-  .hero__lede {
-    margin: 1.6rem 0 0;
-    max-width: 35rem;
-    font-size: 1.04rem;
-    line-height: 1.75;
-    color: rgba(242, 239, 231, 0.7);
-  }
-  .hero__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.8rem;
-    margin-top: 2rem;
-  }
-  .hero__btn-ghost {
-    background: transparent;
-    border-color: rgba(242, 239, 231, 0.4);
-    color: var(--color-ink-on-dark);
-  }
-  .hero__btn-ghost:hover {
-    background: var(--color-ink-on-dark);
-    border-color: var(--color-ink-on-dark);
-    color: var(--color-surface-dark);
-  }
-  .hero__points {
-    list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.7rem 1.7rem;
-    margin: 2.3rem 0 0;
-    padding: 1.25rem 0 0;
-    border-top: 1px solid rgba(242, 239, 231, 0.14);
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: rgba(242, 239, 231, 0.75);
-  }
-  .hero__points li {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-  .hero__points span {
-    color: #ff7a45;
-  }
-
-  /* Hero product panel */
-  .hero-panel {
-    position: relative;
-    background: rgba(251, 250, 247, 0.045);
-    border: 1px solid rgba(242, 239, 231, 0.16);
-    backdrop-filter: blur(6px);
-    box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.65);
-  }
-  .hero-panel::before,
-  .hero-panel::after {
-    content: "+";
-    position: absolute;
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-    color: rgba(242, 239, 231, 0.4);
-    line-height: 1;
-  }
-  .hero-panel::before { top: -0.45rem; left: -0.35rem; }
-  .hero-panel::after { bottom: -0.45rem; right: -0.35rem; }
-  .hero-panel__head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0.8rem 1.1rem;
-    border-bottom: 1px solid rgba(242, 239, 231, 0.12);
-    font-family: var(--font-mono);
-    font-size: 0.62rem;
-    letter-spacing: 0.1em;
-    color: rgba(242, 239, 231, 0.55);
-  }
-  .hero-panel__head span:last-child {
-    color: #ff7a45;
-  }
-  .hero-panel__media {
-    position: relative;
-    aspect-ratio: 4 / 3;
-    overflow: hidden;
-    background: #0d1217;
-  }
-  .hero-panel__media img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-  .hero-panel__fallback {
-    display: grid;
-    place-items: center;
-    height: 100%;
-    font-family: var(--font-display);
-    font-size: 2rem;
-    font-weight: 800;
-    color: rgba(242, 239, 231, 0.25);
-  }
-  .hero-panel__badge {
-    position: absolute;
-    left: 0.9rem;
-    top: 0.9rem;
-    padding: 0.3rem 0.55rem;
-    background: var(--color-accent);
-    color: #fff;
-    font-family: var(--font-mono);
-    font-size: 0.58rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-  .hero-panel__body {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 1.1rem 1.1rem 1rem;
-  }
-  .hero-panel__label {
-    margin: 0 0 0.25rem;
-    font-family: var(--font-mono);
-    font-size: 0.6rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: rgba(242, 239, 231, 0.5);
-  }
-  .hero-panel__name {
-    margin: 0;
-    font-family: var(--font-display);
-    font-size: 1.25rem;
-    font-weight: 700;
-    letter-spacing: -0.025em;
-    line-height: 1.15;
-    color: var(--color-ink-on-dark);
-  }
-  .hero-panel__arrow {
-    display: grid;
-    place-items: center;
-    width: 2.5rem;
-    height: 2.5rem;
-    flex-shrink: 0;
-    border: 1px solid rgba(242, 239, 231, 0.25);
-    color: var(--color-ink-on-dark);
-    font-size: 1.05rem;
-    transition: background 0.2s, border-color 0.2s, color 0.2s;
-  }
-  .hero-panel__arrow:hover {
-    background: var(--color-accent);
-    border-color: var(--color-accent);
-    color: #fff;
-  }
-  .hero-panel__specs {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    margin: 0;
-    border-top: 1px solid rgba(242, 239, 231, 0.12);
-  }
-  .hero-panel__specs div {
-    padding: 0.85rem 1rem;
-    border-right: 1px solid rgba(242, 239, 231, 0.12);
-  }
-  .hero-panel__specs div:last-child { border-right: 0; }
-  .hero-panel__specs dt {
-    font-family: var(--font-mono);
-    font-size: 0.56rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: rgba(242, 239, 231, 0.45);
-  }
-  .hero-panel__specs dd {
-    margin: 0.25rem 0 0;
-    font-family: var(--font-display);
-    font-size: 0.88rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    color: var(--color-ink-on-dark);
-  }
-
-  /* ---------- Ticker ---------- */
-  .ticker {
-    overflow: hidden;
-    background: var(--color-accent);
-    color: #11161c;
-    border-top: 1px solid rgba(17, 22, 28, 0.2);
-    border-bottom: 1px solid rgba(17, 22, 28, 0.2);
-    padding: 0.72rem 0;
-  }
-  .ticker__track {
-    display: flex;
-    width: max-content;
-    animation: ticker-scroll 34s linear infinite;
-  }
-  .ticker:hover .ticker__track {
-    animation-play-state: paused;
-  }
-  .ticker__group {
-    display: flex;
-    align-items: center;
-    flex-shrink: 0;
-  }
-  .ticker__item {
-    display: inline-flex;
-    align-items: center;
-    gap: 1.5rem;
-    padding-left: 1.5rem;
-    font-family: var(--font-display);
-    font-size: 0.88rem;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    text-transform: uppercase;
-    white-space: nowrap;
-  }
-  .ticker__dot {
-    font-size: 0.45rem;
-    color: rgba(17, 22, 28, 0.55);
-  }
-  @keyframes ticker-scroll {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-  }
-
-  /* ---------- Shared section bits ---------- */
-  .home-intro {
-    display: grid;
-    gap: 2rem;
-    padding-top: 5rem;
-    padding-bottom: 1rem;
-  }
-  @media (min-width: 900px) {
-    .home-intro {
-      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
-      gap: 4rem;
-      align-items: end;
-    }
-  }
-  .home-intro__title {
-    margin: 1.1rem 0 0;
-    font-family: var(--font-display);
-    font-size: clamp(2.1rem, 4vw, 3.5rem);
-    font-weight: 700;
-    letter-spacing: -0.04em;
-    line-height: 1.03;
-  }
-  .home-intro__side p {
-    margin: 0 0 1.15rem;
-    color: var(--color-ink-soft);
-    line-height: 1.75;
-  }
-  .home-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--color-ink);
-    border-bottom: 1px solid var(--color-ink);
-    padding-bottom: 0.2rem;
-    transition: color 0.2s, border-color 0.2s;
-  }
-  .home-link:hover {
-    color: var(--color-accent);
-    border-color: var(--color-accent);
-  }
-  .home-section {
-    padding-top: 5rem;
-  }
-  .home-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 1.25rem 2rem;
-    margin-bottom: 2.2rem;
-  }
-  .home-title {
-    margin: 0.85rem 0 0;
-    font-family: var(--font-display);
-    font-size: clamp(2.1rem, 4vw, 3.4rem);
-    font-weight: 700;
-    letter-spacing: -0.04em;
-    line-height: 1;
-  }
-
-  /* ---------- Categories ---------- */
-  .cat-grid {
-    display: grid;
-    gap: 1rem;
-    grid-template-columns: 1fr;
-  }
-  @media (min-width: 720px) {
-    .cat-grid {
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    }
-  }
-  .cat-card {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    min-height: 17rem;
-    padding: 1.4rem 1.4rem 1.35rem;
-    background: var(--color-surface-raised);
-    border: 1px solid var(--color-border);
-    transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
-  }
-  .cat-card:hover {
-    background: var(--color-surface-dark);
-    border-color: var(--color-surface-dark);
-    color: var(--color-ink-on-dark);
-    transform: translateY(-3px);
-  }
-  .cat-card__top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding-bottom: 1rem;
-    border-bottom: 1px solid var(--color-border);
-  }
-  .cat-card:hover .cat-card__top {
-    border-color: rgba(242, 239, 231, 0.16);
-  }
-  .cat-card__num {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    color: var(--color-accent);
-  }
-  .cat-card__count {
-    font-family: var(--font-mono);
-    font-size: 0.62rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--color-ink-soft);
-  }
-  .cat-card:hover .cat-card__count {
-    color: rgba(242, 239, 231, 0.55);
-  }
-  .cat-card__title {
-    margin: 1.4rem 0 0;
-    font-family: var(--font-display);
-    font-size: 1.75rem;
-    font-weight: 700;
-    letter-spacing: -0.035em;
-    line-height: 1.05;
-  }
-  .cat-card__desc {
-    margin: 0.7rem 0 0;
-    font-size: 0.9rem;
-    line-height: 1.6;
-    color: var(--color-ink-soft);
-  }
-  .cat-card:hover .cat-card__desc {
-    color: rgba(242, 239, 231, 0.68);
-  }
-  .cat-card__cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin-top: auto;
-    padding-top: 1.4rem;
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--color-accent);
-  }
-  .cat-card__arrow {
-    transition: transform 0.2s ease;
-  }
-  .cat-card:hover .cat-card__arrow {
-    transform: translateX(4px);
-  }
-
-  /* ---------- Products grid ---------- */
-  .home-products {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.25rem;
-  }
-  @media (max-width: 639px) {
-    .home-products {
-      grid-template-columns: 1fr;
-    }
-  }
-  @media (min-width: 980px) {
-    .home-products {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1.5rem;
-    }
-  }
-  .home-empty {
-    padding: 2rem 0;
-    opacity: 0.7;
-  }
-
-  /* ---------- Photo mosaic ---------- */
-  .home-gallery {
-    padding-top: 5rem;
-  }
-  .photo-mosaic {
-    display: grid;
-    gap: 0.9rem;
-    grid-template-columns: 1fr;
-  }
-  @media (min-width: 820px) {
-    .photo-mosaic {
-      grid-template-columns: 1.35fr 1fr;
-      grid-template-rows: repeat(2, 15rem);
-    }
-    .photo-tile--large {
-      grid-row: span 2;
-    }
-  }
-  .photo-tile {
-    position: relative;
-    margin: 0;
-    min-height: 15rem;
-    overflow: hidden;
-    background: var(--color-surface-dark);
-    border: 1px solid var(--color-border);
-  }
-  .photo-tile img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .photo-tile:hover img {
-    transform: scale(1.04);
-  }
-  .photo-tile::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, rgba(9, 13, 18, 0.86) 0%, rgba(9, 13, 18, 0.15) 55%, transparent 100%);
-    pointer-events: none;
-  }
-  .photo-tile figcaption {
-    position: absolute;
-    left: 1.25rem;
-    right: 1.25rem;
-    bottom: 1.15rem;
-    z-index: 1;
-    display: grid;
-    gap: 0.3rem;
-    color: var(--color-ink-on-dark);
-  }
-  .photo-tile figcaption span {
-    font-family: var(--font-mono);
-    font-size: 0.6rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: #ff7a45;
-  }
-  .photo-tile figcaption strong {
-    font-family: var(--font-display);
-    font-size: clamp(1.1rem, 1.8vw, 1.55rem);
-    font-weight: 700;
-    letter-spacing: -0.025em;
-    line-height: 1.15;
-  }
-
-  /* ---------- Capabilities dark band ---------- */
-  .cap-section {
-    position: relative;
-    overflow: hidden;
-    margin-top: 5.5rem;
-    padding: 4.5rem 0;
-    background: var(--color-surface-dark);
-    color: var(--color-ink-on-dark);
-  }
-  .cap-section__photo {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
     background:
-      linear-gradient(90deg, rgba(17, 22, 28, 0.94) 0%, rgba(17, 22, 28, 0.7) 55%, rgba(17, 22, 28, 0.55) 100%),
-      url("/images/site/welding-metal.webp") center / cover no-repeat;
-    opacity: 0.75;
-    filter: grayscale(0.4) contrast(1.05);
-    pointer-events: none;
+      linear-gradient(90deg, rgba(14, 16, 18, 0.96) 0%, rgba(14, 16, 18, 0.88) 34%, rgba(14, 16, 18, 0.58) 60%, rgba(14, 16, 18, 0.28) 100%),
+      linear-gradient(to top, rgba(14, 16, 18, 0.72), rgba(14, 16, 18, 0) 52%);
   }
-  .cap-section::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    background-image:
-      linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-    background-size: 64px 64px;
-    mask-image: radial-gradient(120% 100% at 20% 30%, #000 0%, transparent 72%);
-    pointer-events: none;
-  }
-  .cap-grid {
-    position: relative;
-    z-index: 2;
-    display: grid;
-    gap: 3rem;
-  }
-  @media (min-width: 980px) {
-    .cap-grid {
-      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-      gap: 5rem;
-      align-items: start;
+  .hw-hero__grid { position: relative; z-index: 1; width: 100%; display: grid; gap: 2.6rem; align-items: center; padding-block: 4.2rem; }
+  @media (min-width: 1020px) { .hw-hero__grid { grid-template-columns: minmax(0, 1.02fr) minmax(22rem, 0.78fr); gap: 3.5rem; } }
+  .hw-hero .eyebrow { background: #e4b100; color: #17191c; }
+  .hw-hero__title { margin: 1rem 0 0; font-family: var(--font-display); font-size: clamp(2.7rem, 5.4vw, 4.7rem); font-weight: 700; letter-spacing: -.02em; line-height: .92; text-transform: uppercase; color: #f4f4f0; text-shadow: 0 4px 30px rgba(0, 0, 0, .5); }
+  .hw-hero__title span { display: inline-block; margin-top: .16em; padding: .02em .12em .08em; background: #e4b100; color: #17191c; width: fit-content; text-shadow: none; }
+  .hw-hero__lede { margin: 1.2rem 0 0; max-width: 34rem; font-size: 1rem; line-height: 1.68; color: rgba(244, 244, 240, .8); }
+  .hw-actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.6rem; }
+  .hw-btn--ghost { background: rgba(15, 17, 19, .42); border-color: rgba(244, 244, 240, .45); color: #f4f4f0; }
+  .hw-btn--ghost:hover { background: rgba(255, 255, 255, .14); border-color: #fff; color: #fff; }
+  .hw-btn--yellow { background: #e4b100; border-color: #e4b100; color: #17191c; font-weight: 700; }
+  .hw-btn--yellow:hover { background: #f4cf45; border-color: #f4cf45; color: #17191c; }
+  .hw-specs { display: flex; flex-wrap: wrap; gap: 0; max-width: 41rem; margin: 1.7rem 0 0; border-top: 1px solid rgba(244, 244, 240, .22); border-bottom: 1px solid rgba(244, 244, 240, .22); }
+  .hw-specs div { flex: 1 1 7rem; padding: .7rem .85rem; border-left: 1px solid rgba(244, 244, 240, .22); }
+  .hw-specs div:first-child { border-left: 0; padding-left: 0; }
+  .hw-specs dt { font-family: var(--font-mono); font-size: .62rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: rgba(244, 244, 240, .58); }
+  .hw-specs dd { margin: .22rem 0 0; font-family: var(--font-display); font-size: 1rem; font-weight: 700; color: #fff; }
+  @media (max-width: 760px) {
+    .hw-hero { min-height: 0; align-items: flex-start; }
+    .hw-hero__video { object-position: 58% 50%; }
+    .hw-hero__shade {
+      background:
+        linear-gradient(180deg, rgba(14, 16, 18, .86) 0%, rgba(14, 16, 18, .68) 36%, rgba(14, 16, 18, .86) 100%),
+        linear-gradient(90deg, rgba(14, 16, 18, .6), rgba(14, 16, 18, .18));
     }
-  }
-  .cap-title {
-    margin: 1.1rem 0 0;
-    font-family: var(--font-display);
-    font-size: clamp(2.1rem, 4vw, 3.4rem);
-    font-weight: 700;
-    letter-spacing: -0.04em;
-    line-height: 1;
-    color: var(--color-ink-on-dark);
-  }
-  .cap-copy {
-    margin: 1.35rem 0 1.9rem;
-    max-width: 30rem;
-    line-height: 1.75;
-    color: rgba(242, 239, 231, 0.68);
-  }
-  .cap-steps {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    border-top: 1px solid rgba(242, 239, 231, 0.14);
-  }
-  .cap-step {
-    display: grid;
-    grid-template-columns: 3rem minmax(0, 1fr);
-    gap: 1.25rem;
-    padding: 1.4rem 0;
-    border-bottom: 1px solid rgba(242, 239, 231, 0.14);
-  }
-  .cap-step__num {
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    color: var(--color-accent);
-    padding-top: 0.3rem;
-  }
-  .cap-step__title {
-    margin: 0;
-    font-family: var(--font-display);
-    font-size: 1.3rem;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    color: var(--color-ink-on-dark);
-  }
-  .cap-step__desc {
-    margin: 0.35rem 0 0;
-    max-width: 32rem;
-    font-size: 0.92rem;
-    line-height: 1.65;
-    color: rgba(242, 239, 231, 0.62);
+    .hw-hero__grid { padding-block: 3rem 2.8rem; gap: 2rem; }
+    .hw-hero__title { font-size: clamp(2.35rem, 10.4vw, 3rem); }
+    .hw-specs div { flex-basis: 5.5rem; padding-inline: .6rem; }
   }
 
-  /* ---------- Blog cards ---------- */
-  .home-blog {
-    display: grid;
-    gap: 1.25rem;
-  }
-  @media (min-width: 880px) {
-    .home-blog {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-  }
-  .home-blog-card {
-    display: flex;
-    flex-direction: column;
-    background: var(--color-surface-raised);
-    border: 1px solid var(--color-border);
-    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-  }
-  .home-blog-card:hover {
-    transform: translateY(-3px);
-    border-color: var(--color-ink);
-    box-shadow: 0 20px 40px -26px rgba(18, 23, 29, 0.4);
-  }
-  .home-blog-card__media {
-    aspect-ratio: 16 / 10;
-    overflow: hidden;
-    background: var(--color-surface-dark);
-    display: grid;
-    place-items: center;
-  }
-  .home-blog-card__media img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  .home-blog-card__index {
-    font-family: var(--font-display);
-    font-size: 3.2rem;
-    font-weight: 800;
-    color: var(--color-accent);
-  }
-  .home-blog-card__body {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    gap: 0.55rem;
-    padding: 1.3rem 1.3rem 1.35rem;
-  }
-  .home-blog-card__title {
-    margin: 0;
-    font-family: var(--font-display);
-    font-size: 1.28rem;
-    font-weight: 700;
-    line-height: 1.18;
-    letter-spacing: -0.025em;
-  }
-  .home-blog-card__excerpt {
-    margin: 0;
-    font-size: 0.9rem;
-    line-height: 1.6;
-    color: var(--color-ink-soft);
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-  .home-blog-card__link {
-    margin-top: auto;
-    padding-top: 1rem;
-    font-family: var(--font-mono);
-    font-size: 0.66rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--color-accent);
-  }
+  .hw-finder { position: relative; color: var(--color-ink); background: #fff; border: 2px solid #17191c; box-shadow: 10px 10px 0 #e4b100; }
+  .hw-finder__bar { display: flex; align-items: center; gap: .55rem; padding: .55rem .8rem; background: #17191c; color: #f4f4f0; font-family: var(--font-mono); font-size: .66rem; letter-spacing: .08em; text-transform: uppercase; }
+  .hw-finder__bar small { margin-left: auto; color: #f4cf45; font-size: .6rem; }
+  .hw-finder__dot { width: .5rem; height: .5rem; background: #e4b100; }
+  .hw-finder__body { padding: 1.3rem; }
+  .hw-finder__body h2 { margin: 0; font-family: var(--font-display); font-size: clamp(1.55rem, 2.6vw, 2rem); font-weight: 700; letter-spacing: -.015em; line-height: 1.02; text-transform: uppercase; }
+  .hw-finder__body > p { margin: .45rem 0 0; font-size: .86rem; line-height: 1.58; color: var(--color-ink-soft); }
+  .hw-search { display: grid; gap: .45rem; margin-top: 1rem; grid-template-columns: minmax(0, 1fr) auto; }
+  @media (max-width: 480px) { .hw-search { grid-template-columns: 1fr; } }
+  .hw-search input { min-width: 0; min-height: 2.7rem; padding: .58rem .75rem; border: 2px solid #17191c; border-radius: 0; background: #f7f7f4; color: var(--color-ink); font: inherit; font-size: .86rem; }
+  .hw-search input::placeholder { color: #858b90; }
+  .hw-search input:focus-visible { outline: 2px solid #e4b100; outline-offset: 2px; border-color: #17191c; }
+  .hw-search__btn { min-height: 2.7rem; border-radius: 0; padding-inline: .95rem; font-size: .82rem; background: #17191c; border-color: #17191c; color: #fff; font-weight: 700; }
+  .hw-search__btn:hover { background: #e4b100; border-color: #17191c; color: #17191c; }
+  .hw-quick { margin-top: 1rem; padding-top: .85rem; border-top: 1px solid var(--color-border); }
+  .hw-quick > span { display: block; font-family: var(--font-mono); font-size: .62rem; letter-spacing: .08em; text-transform: uppercase; color: var(--color-ink-soft); }
+  .hw-quick__links { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .45rem; }
+  .hw-quick__links a { display: inline-flex; align-items: center; gap: .3rem; padding: .26rem .5rem; border: 1px solid var(--color-border); background: #f7f7f4; font-size: .76rem; font-weight: 500; }
+  .hw-quick__links a:hover { background: #e4b100; border-color: #17191c; }
+  .hw-quick__links small { color: var(--color-ink-soft); font-family: var(--font-mono); font-size: .62rem; }
+  .hw-finder__foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem; margin-top: .9rem; padding-top: .75rem; border-top: 1px solid var(--color-border); font-size: .76rem; color: var(--color-ink-soft); }
+  .hw-finder__foot a { font-weight: 700; color: #17191c; border-bottom: 2px solid #e4b100; }
 
-  /* ---------- Bottom CTA ---------- */
-  .cta-section {
-    margin-top: 5.5rem;
-    background: var(--color-accent);
-    color: #11161c;
-    padding: 4rem 0;
-  }
-  .cta-inner {
-    display: grid;
-    gap: 2rem;
-    align-items: end;
-  }
-  @media (min-width: 900px) {
-    .cta-inner {
-      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
-      gap: 4rem;
-    }
-  }
-  .cta-kicker {
-    margin: 0 0 1rem;
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-  .cta-title {
-    margin: 0;
-    font-family: var(--font-display);
-    font-size: clamp(2.3rem, 4.8vw, 4rem);
-    font-weight: 800;
-    letter-spacing: -0.045em;
-    line-height: 0.97;
-    color: #11161c;
-  }
-  .cta-copy {
-    margin: 1.25rem 0 0;
-    max-width: 34rem;
-    font-size: 0.98rem;
-    line-height: 1.7;
-    color: rgba(17, 22, 28, 0.78);
-  }
-  .cta-actions {
-    display: grid;
-    gap: 0.85rem;
-    justify-items: start;
-  }
-  .cta-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    padding: 0.95rem 1.5rem;
-    background: #11161c;
-    color: #f4f1ea;
-    border: 1px solid #11161c;
-    font-family: var(--font-mono);
-    font-size: 0.76rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    transition: background 0.2s, color 0.2s;
-  }
-  .cta-btn:hover {
-    background: #f4f1ea;
-    color: #11161c;
-  }
-  .cta-mail {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.04em;
-    border-bottom: 1px solid rgba(17, 22, 28, 0.5);
-    padding-bottom: 0.15rem;
-  }
-  .cta-mail:hover {
-    border-color: #11161c;
-  }
+  .hw-ticker { overflow: hidden; padding: .58rem 0; background: #e4b100; color: #17191c; border-bottom: 2px solid #17191c; }
+  .hw-ticker__track { display: flex; width: max-content; animation: hw-ticker 36s linear infinite; }
+  .hw-ticker__group { display: flex; align-items: center; flex-shrink: 0; }
+  .hw-ticker__group span { display: inline-flex; align-items: center; font-family: var(--font-mono); font-size: .64rem; font-weight: 600; letter-spacing: .12em; white-space: nowrap; }
+  .hw-ticker__group span::after { content: ""; width: .34rem; height: .34rem; margin: 0 1.5rem; background: #17191c; }
+  @keyframes hw-ticker { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .hw-ticker__track { animation: none; } }
+
+  .hw-section { padding-top: 4rem; }
+  .hw-section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem 2rem; margin-bottom: 1.55rem; }
+  .hw-section-head--row { align-items: flex-end; }
+  .hw-section-title { margin: .65rem 0 0; font-family: var(--font-display); font-size: clamp(2rem, 3.5vw, 2.85rem); font-weight: 700; letter-spacing: -.015em; line-height: 1; text-transform: uppercase; }
+  .hw-section-hint { margin: 0; max-width: 25rem; font-size: .88rem; line-height: 1.6; color: var(--color-ink-soft); }
+  .hw-link { display: inline-flex; align-items: center; gap: .4rem; font-size: .85rem; font-weight: 600; color: #17191c; border-bottom: 2px solid #e4b100; padding-bottom: .14rem; white-space: nowrap; }
+  .hw-link:hover { background: #e4b100; }
+  .hw-empty { color: var(--color-ink-soft); }
+
+  .hw-cats { display: grid; grid-template-columns: 1fr; border-top: 2px solid #17191c; border-left: 1px solid var(--color-border); }
+  @media (min-width: 700px) { .hw-cats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .hw-cat { display: flex; flex-direction: column; min-height: 13rem; padding: 1.25rem 1.15rem 1.15rem; border-right: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border); background: #f8f8f5; transition: background .18s ease; }
+  .hw-cat:hover { background: #e4b100; }
+  .hw-cat__num { font-family: var(--font-mono); font-size: .72rem; font-weight: 500; letter-spacing: .08em; color: var(--color-ink-soft); }
+  .hw-cat h3 { margin: .7rem 0 0; font-family: var(--font-display); font-size: 1.45rem; font-weight: 700; letter-spacing: -.01em; line-height: 1.03; text-transform: uppercase; }
+  .hw-cat p { margin: .5rem 0 0; font-size: .83rem; line-height: 1.56; color: var(--color-ink-soft); }
+  .hw-cat:hover p, .hw-cat:hover .hw-cat__num { color: #17191c; }
+  .hw-cat__foot { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 1rem; font-size: .74rem; font-weight: 600; }
+  .hw-cat__foot i { font-style: normal; font-size: 1rem; }
+
+  .hw-products { display: grid; gap: .9rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 620px) { .hw-products { grid-template-columns: 1fr; } }
+  @media (min-width: 1020px) { .hw-products { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .hw-product { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--color-border); transition: box-shadow .18s ease, border-color .18s ease; }
+  .hw-product:hover { border-color: #17191c; box-shadow: 5px 5px 0 #e4b100; }
+  .hw-product__media { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; background: #e9eae5; }
+  .hw-product__media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s ease; }
+  .hw-product:hover .hw-product__media img { transform: scale(1.035); }
+  .hw-product__placeholder { display: grid; place-items: center; height: 100%; color: var(--color-ink-soft); font-family: var(--font-mono); font-size: .7rem; }
+  .hw-product__code { position: absolute; left: 0; bottom: 0; padding: .22rem .5rem; background: #17191c; color: #f4cf45; font-family: var(--font-mono); font-size: .62rem; letter-spacing: .06em; }
+  .hw-product__body { display: flex; flex: 1; flex-direction: column; padding: .95rem 1rem 1rem; }
+  .hw-product__cat { font-family: var(--font-mono); font-size: .62rem; letter-spacing: .05em; text-transform: uppercase; color: var(--color-ink-soft); }
+  .hw-product h3 { margin: .35rem 0 0; font-family: var(--font-display); font-size: 1.16rem; font-weight: 700; letter-spacing: -.005em; line-height: 1.1; text-transform: uppercase; }
+  .hw-product h3 a:hover { background: #e4b100; }
+  .hw-product p { margin: .45rem 0 0; font-size: .82rem; line-height: 1.55; color: var(--color-ink-soft); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .hw-product__meta { display: flex; gap: 1.25rem; margin: auto 0 0; padding-top: .8rem; border-top: 1px solid var(--color-border); font-size: .78rem; font-weight: 600; }
+  .hw-product__meta dt { font-family: var(--font-mono); font-size: .6rem; font-weight: 500; letter-spacing: .05em; text-transform: uppercase; color: var(--color-ink-soft); }
+  .hw-product__meta dd { margin: .1rem 0 0; }
+
+  .hw-table-wrap { overflow-x: auto; border: 1px solid #17191c; }
+  .hw-table { width: 100%; min-width: 46rem; border-collapse: collapse; background: #fff; font-size: .84rem; }
+  .hw-table thead { background: #17191c; color: #f4cf45; }
+  .hw-table th, .hw-table td { padding: .72rem .8rem; text-align: left; border-bottom: 1px solid var(--color-border); }
+  .hw-table thead th { font-family: var(--font-mono); font-size: .64rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
+  .hw-table tbody th { display: flex; flex-direction: column; gap: .18rem; font-weight: 600; }
+  .hw-table tbody th span { font-family: var(--font-mono); font-size: .62rem; color: var(--color-ink-soft); }
+  .hw-table tbody th a:hover { background: #e4b100; }
+  .hw-table tbody td { color: var(--color-ink-soft); }
+  .hw-table tbody tr:last-child th, .hw-table tbody tr:last-child td { border-bottom: 0; }
+  .hw-table tbody tr:hover { background: #f7f7f4; }
+
+  .hw-cap { margin-top: 4.2rem; padding: 3.4rem 0; background: #17191c; color: #f4f4f0; }
+  .hw-cap__grid { display: grid; gap: 2.4rem; align-items: center; }
+  @media (min-width: 920px) { .hw-cap__grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 4rem; } }
+  .hw-cap .eyebrow { background: #e4b100; color: #17191c; }
+  .hw-cap__title { margin: .85rem 0 0; font-family: var(--font-display); font-size: clamp(2rem, 3.4vw, 2.85rem); font-weight: 700; letter-spacing: -.015em; line-height: 1; text-transform: uppercase; color: #f4f4f0; }
+  .hw-cap__copy > p:not(.eyebrow) { margin: 1rem 0 0; max-width: 35rem; font-size: .95rem; line-height: 1.7; color: rgba(244, 244, 240, .74); }
+  .hw-cap__copy > p { margin: 1rem 0 0; max-width: 35rem; font-size: .95rem; line-height: 1.7; color: rgba(244, 244, 240, .74); }
+  .hw-cap__points { list-style: none; display: grid; gap: .5rem; margin: 1.3rem 0 1.5rem; padding: 0; }
+  .hw-cap__points li { display: flex; gap: .5rem; font-size: .88rem; line-height: 1.55; }
+  .hw-cap__points li span { color: #f4cf45; font-weight: 700; }
+  .hw-cap__cards { display: grid; gap: .75rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 520px) { .hw-cap__cards { grid-template-columns: 1fr; } }
+  .hw-cap__card { display: flex; flex-direction: column; padding: 1rem .9rem; border: 1px solid rgba(244, 244, 240, .18); background: #1f2226; }
+  .hw-cap__card span { font-family: var(--font-mono); font-size: .64rem; color: #f4cf45; }
+  .hw-cap__card strong { margin-top: 1.7rem; font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; line-height: 1.05; color: #f4f4f0; }
+  .hw-cap__card small { margin-top: .3rem; font-family: var(--font-mono); font-size: .6rem; letter-spacing: .06em; text-transform: uppercase; color: rgba(244, 244, 240, .55); }
+
+  .hw-steps { list-style: none; display: grid; gap: .85rem; margin: 0; padding: 0; grid-template-columns: 1fr; }
+  @media (min-width: 760px) { .hw-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .hw-steps li { padding: 1.15rem; border: 1px solid var(--color-border); background: #fff; border-top: 4px solid #17191c; }
+  .hw-steps li:hover { border-top-color: #e4b100; }
+  .hw-steps__num { display: inline-grid; place-items: center; width: 2.1rem; height: 2.1rem; background: #17191c; color: #f4cf45; font-family: var(--font-mono); font-size: .76rem; font-weight: 600; }
+  .hw-steps h3 { margin: .85rem 0 0; font-family: var(--font-display); font-size: 1.18rem; font-weight: 700; line-height: 1.08; text-transform: uppercase; }
+  .hw-steps p { margin: .4rem 0 0; font-size: .83rem; line-height: 1.6; color: var(--color-ink-soft); }
+
+  .hw-docs { border: 1px solid #17191c; background: #fff; }
+  .hw-docs__head { display: none; }
+  @media (min-width: 760px) { .hw-docs__head { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) 7rem 1.5rem; gap: 1rem; align-items: center; padding: 0.55rem 0.9rem; background: #17191c; color: #f4cf45; font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase; } }
+  .hw-doc { display: grid; grid-template-columns: 4.2rem minmax(0, 1fr) auto; gap: 0.8rem; align-items: center; padding: 0.9rem; border-bottom: 1px solid var(--color-border); transition: background 0.15s ease; }
+  @media (min-width: 760px) { .hw-doc { grid-template-columns: 4.5rem minmax(0, 1fr) 7rem 1.5rem; gap: 1rem; } }
+  .hw-doc:last-child { border-bottom: 0; }
+  .hw-doc:hover { background: #e4b100; }
+  .hw-doc__code { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 500; letter-spacing: 0.04em; color: var(--color-ink-soft); }
+  .hw-doc:hover .hw-doc__code { color: #17191c; }
+  .hw-doc__body h3 { margin: 0; font-family: var(--font-display); font-size: 1.08rem; font-weight: 700; letter-spacing: -0.005em; line-height: 1.1; text-transform: uppercase; }
+  .hw-doc__body p { margin: 0.25rem 0 0; font-size: 0.82rem; line-height: 1.5; color: var(--color-ink-soft); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .hw-doc:hover .hw-doc__body p { color: #17191c; }
+  .hw-doc__type { display: none; font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--color-ink-soft); }
+  @media (min-width: 760px) { .hw-doc__type { display: block; } }
+  .hw-doc:hover .hw-doc__type { color: #17191c; }
+  .hw-doc__arrow { justify-self: end; font-size: 1rem; transition: transform 0.2s ease; }
+  .hw-doc:hover .hw-doc__arrow { transform: translateX(3px); }
+
+  .hw-cta { margin-top: 4.2rem; padding: 3.1rem 0; background: #17191c; color: #f4f4f0; border-top: 5px solid #e4b100; }
+  .hw-cta__inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1.8rem; }
+  .hw-cta__kicker { margin: 0; font-family: var(--font-mono); font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; color: #f4cf45; }
+  .hw-cta h2 { margin: .65rem 0 0; font-family: var(--font-display); font-size: clamp(2rem, 3.5vw, 2.9rem); font-weight: 700; letter-spacing: -.015em; line-height: 1; text-transform: uppercase; color: #f4f4f0; }
+  .hw-cta p { margin: .8rem 0 0; max-width: 34rem; font-size: .93rem; line-height: 1.65; color: rgba(244, 244, 240, .72); }
+  .hw-cta__side { display: flex; flex-direction: column; align-items: flex-start; gap: .9rem; }
+  .hw-cta__mail { font-family: var(--font-mono); font-size: .76rem; color: #f4f4f0; border-bottom: 1px solid rgba(244, 244, 240, .45); padding-bottom: .15rem; }
+  .hw-cta__mail:hover { color: #f4cf45; border-color: #f4cf45; }
 </style>

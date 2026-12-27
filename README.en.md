@@ -8,7 +8,7 @@
 # SailCay
 
 <p align="center">
-  <a href="https://demo.sailcay.com/?style=industrial"><img alt="Live Demo" src="https://img.shields.io/badge/Live_Demo-demo.sailcay.com-2ea44f?style=flat-square"></a>
+  <a href="https://demo.sailcay.com/"><img alt="Live Demo" src="https://img.shields.io/badge/Live_Demo-demo.sailcay.com-2ea44f?style=flat-square"></a>
   <a href="./LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square"></a>
   <a href="https://github.com/SailCay/sailcay/issues"><img alt="PRs Welcome" src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square"></a>
 </p>
@@ -17,7 +17,7 @@
 
 **Lightweight, frontend-only B2B website template** built with Astro and Tailwind CSS. Fork it, replace the demo content, and deploy a fast static catalog + RFQ landing site anywhere.
 
-**Live Demo**: [https://demo.sailcay.com/?style=industrial](https://demo.sailcay.com/?style=industrial)
+**Live Demo**: [https://demo.sailcay.com/](https://demo.sailcay.com/)
 
 ## Table of contents
 
@@ -45,7 +45,7 @@
 
 ## What is included
 
-- Industrial-editorial responsive base template (Astro components + design tokens)
+- High-contrast hardware catalog responsive base template (charcoal + safety yellow, square utility components + design tokens)
 - Home page: hero, product previews, factory photos, categories, buyer feedback (sample data), blog
 - B2B catalog: all products, product detail pages, categories and collections
 - Client-side RFQ inquiry list (`localStorage`) and static contact/inquiry demo forms

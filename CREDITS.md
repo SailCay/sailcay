@@ -12,3 +12,8 @@ All photos in this folder are downloaded from Pexels (https://www.pexels.com) un
 - `cnc-engineer.webp` — https://www.pexels.com/photo/industrial-engineer-operating-cnc-machine-in-factory-32845661/ (Sergey Sergeev)
 - `inspection-tablet.webp` — https://www.pexels.com/photo/industrial-worker-using-tablet-in-factory-32845692/ (Sergey Sergeev)
 - `welding-metal.webp` — https://www.pexels.com/photo/man-welding-round-window-frame-2965260/ (Kateryna Babaieva)
+
+## Hero video (Coverr License)
+
+- `public/videos/hardware-hero-720.mp4` and `public/images/site/hero-tools-poster.webp` — "Close-up shot of bits and drive sockets in a toolbox" from Coverr: https://coverr.co/videos/close-up-shot-of-bits-and-drive-sockets-in-a-toolbox-ignhahb9di
+  - Free for personal and commercial use, no attribution required (credited for traceability): https://coverr.co/license
