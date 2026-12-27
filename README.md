@@ -7,16 +7,29 @@
 
 # SailCay
 
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/SailCay/sailcay)
+<p align="center">
+  <a href="https://demo.sailcay.com/?style=industrial"><img alt="Live Demo" src="https://img.shields.io/badge/Live_Demo-demo.sailcay.com-2ea44f?style=flat-square"></a>
+  <a href="./LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square"></a>
+  <a href="https://github.com/SailCay/sailcay/issues"><img alt="PRs Welcome" src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square"></a>
+</p>
 
 **轻量、纯前台的 B2B 外贸网站模板**，基于 Astro + Tailwind CSS 构建。Fork 后替换示例内容，即可部署一个高速的静态产品目录 + RFQ 落地站。
 
 **中文 | [English](./README.en.md)**
 
-> **范围说明**  
-> 本仓库是 **SailCay 轻量前台模板**，提供基础模板样式和静态前台页面。  
-> 如果需要后端、询盘、邮箱等完整能力，请升级 **SailCay Pro**：**[https://sailcay.com/zh/pricing](https://sailcay.com/zh/pricing)**  
-> 官网：[https://sailcay.com](https://sailcay.com) · 联系邮箱：[contact@sailcay.com](mailto:contact@sailcay.com)
+**在线预览**：[https://demo.sailcay.com/?style=industrial](https://demo.sailcay.com/?style=industrial)
+
+## 目录
+
+- [模板截图](#模板截图)
+- [包含什么](#包含什么)
+- [快速开始](#快速开始)
+- [部署到 Cloudflare](#部署到-cloudflare)
+- [自定义](#自定义)
+- [项目结构](#项目结构)
+- [参与贡献](#参与贡献)
+- [协议与署名](#协议与署名)
+- [升级 SailCay Pro](#升级-sailcay-pro)
 
 ## 模板截图
 
@@ -28,7 +41,7 @@
 
 ![RFQ 询盘清单](docs/screenshots/inquiry.webp)
 
-> 截图为 SailCay 模板页面示例（含示例数据）；本仓库提供同一套基础前台样式。需要后台、询盘存储、邮件和 MCP 等完整能力，请升级 SailCay Pro。
+> 截图为 SailCay 模板页面示例（含示例数据）；本仓库提供同一套基础前台样式。
 
 ## 包含什么
 
@@ -40,11 +53,9 @@
 - SEO：canonical、Open Graph、JSON-LD（Organization / Product / Breadcrumb）、sitemap、robots.txt
 - 100% 静态输出——不需要服务器运行时或数据库
 
-## 升级 SailCay Pro
-
-本仓库提供纯静态前台模板。如果需要后端管理、询盘存储、邮箱通知、MCP、多主题切换等完整能力，请升级 **SailCay Pro**：[https://sailcay.com/zh/pricing](https://sailcay.com/zh/pricing)
-
 ## 快速开始
+
+环境要求：Node.js >= 22.12.0 和 npm。
 
 ```bash
 npm install
@@ -57,9 +68,11 @@ npm run preview
 
 ## 部署到 Cloudflare
 
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/SailCay/sailcay)
+
 ### 方式一：Deploy to Cloudflare 按钮
 
-1. 点击顶部 Deploy to Cloudflare 按钮
+1. 点击上方 Deploy to Cloudflare 按钮
 2. 授权 GitHub 和 Cloudflare
 3. Cloudflare 会在你的账号下复制仓库，并自动创建静态资源 Worker
 4. Build command：`npm run build`
@@ -95,11 +108,8 @@ npm install
 npm run build
 npx wrangler deploy
 
-注意：这是 SailCay 轻量前台模板；如需询盘存储、邮件、后台、MCP 和数据库等能力，可升级 SailCay Pro（https://sailcay.com/zh/pricing）。
-部署完成后告诉我最终访问地址。
+注意：这是 SailCay 轻量前台模板。部署完成后告诉我最终访问地址。
 ```
-
-> 需要完整后端能力（后台收件箱、询盘持久化、邮件通知、MCP、多主题）？请使用 **SailCay Pro**：https://sailcay.com/zh/pricing
 
 ## 自定义
 
@@ -115,8 +125,40 @@ npx wrangler deploy
 
 示例数据中的人物、公司、评价和产品描述均为**虚构示例内容**，用于真实业务前请替换。
 
+## 项目结构
+
+| 路径 | 说明 |
+| --- | --- |
+| `src/pages/` | 页面路由（首页、产品目录、询盘、博客、FAQ、隐私政策与服务条款等） |
+| `src/layouts/` | 全局布局与页面 head |
+| `src/modules/` | 可复用前台组件（图标、FAQ、买家评价等） |
+| `src/lib/` | 目录、分类、博客、媒体、SEO 与询盘状态逻辑 |
+| `src/data/demo-content.json` | 示例产品、分类、文章、FAQ 与页面内容 |
+| `src/i18n/` | 界面文案（英文） |
+| `src/styles/global.css` | 设计 tokens 与全局样式 |
+| `src/config/` | 官网站外链接与公开链接配置 |
+| `public/` | 图片、Logo、favicon 与静态资源 |
+| `store.config.ts` | 品牌、站点 URL 与功能开关 |
+| `wrangler.jsonc` | Cloudflare Workers 静态资源配置 |
+
+## 参与贡献
+
+欢迎通过 Issue 和 Pull Request 改进 SailCay：
+
+1. Fork 本仓库并创建新分支。
+2. 修改后运行 `npm run build`，确认构建通过。
+3. 提交 Pull Request，并说明改动内容和验证结果。
+
+本仓库专注于**轻量、纯前台**的静态模板，请勿提交后台、数据库、询盘持久化、邮件或 MCP 等完整版能力。如果这个项目对你有帮助，欢迎点一个 Star ⭐。
+
 ## 协议与署名
 
 代码基于 [MIT License](./LICENSE) 发布。示例照片来自 Pexels（见 [CREDITS.md](./CREDITS.md)）；SailCay 名称、Logo 和品牌素材归 SailCay 所有。
 
-完整后端能力、更多前台样式、商业授权和部署支持：[SailCay 官网](https://sailcay.com)。
+## 升级 SailCay Pro
+
+本仓库是 **SailCay 轻量前台模板**，仅提供基础模板样式和静态前台页面。如果需要后端管理、询盘存储、邮箱通知、MCP、多主题切换、更多前台样式、商业授权和部署支持等完整能力，请升级 **SailCay Pro**：
+
+- 定价与升级：[https://sailcay.com/zh/pricing](https://sailcay.com/zh/pricing)
+- 官方网站：[https://sailcay.com](https://sailcay.com)
+- 联系邮箱：[contact@sailcay.com](mailto:contact@sailcay.com)

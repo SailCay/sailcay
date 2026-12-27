@@ -7,16 +7,29 @@
 
 # SailCay
 
-**English | [中文](./README.md)**
+<p align="center">
+  <a href="https://demo.sailcay.com/?style=industrial"><img alt="Live Demo" src="https://img.shields.io/badge/Live_Demo-demo.sailcay.com-2ea44f?style=flat-square"></a>
+  <a href="./LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square"></a>
+  <a href="https://github.com/SailCay/sailcay/issues"><img alt="PRs Welcome" src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square"></a>
+</p>
 
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/SailCay/sailcay)
+**English | [中文](./README.md)**
 
 **Lightweight, frontend-only B2B website template** built with Astro and Tailwind CSS. Fork it, replace the demo content, and deploy a fast static catalog + RFQ landing site anywhere.
 
-> **Scope notice**  
-> This repository is the **SailCay lightweight storefront template**, providing the base template styles and static storefront pages.  
-> For backend, inquiries, email and other full capabilities, upgrade to **SailCay Pro**: **[https://sailcay.com/pricing](https://sailcay.com/pricing)**  
-> Official site: [https://sailcay.com](https://sailcay.com) · Contact: [contact@sailcay.com](mailto:contact@sailcay.com)
+**Live Demo**: [https://demo.sailcay.com/?style=industrial](https://demo.sailcay.com/?style=industrial)
+
+## Table of contents
+
+- [Template screenshots](#template-screenshots)
+- [What is included](#what-is-included)
+- [Quick start](#quick-start)
+- [Deploy to Cloudflare](#deploy-to-cloudflare)
+- [Customize](#customize)
+- [Project structure](#project-structure)
+- [Contributing](#contributing)
+- [Credit & license](#credit--license)
+- [Upgrade to SailCay Pro](#upgrade-to-sailcay-pro)
 
 ## Template screenshots
 
@@ -28,7 +41,7 @@
 
 ![RFQ inquiry list](docs/screenshots/inquiry.webp)
 
-> Screenshots show the SailCay template pages with sample data; this repository ships the same base storefront style. For admin, inquiry persistence, email and MCP, upgrade to SailCay Pro.
+> Screenshots show the SailCay template pages with sample data; this repository ships the same base storefront style.
 
 ## What is included
 
@@ -40,11 +53,9 @@
 - SEO: canonical URLs, Open Graph, JSON-LD (Organization / Product / Breadcrumb), sitemap, robots.txt
 - 100% static output — no server runtime or database required
 
-## Upgrade to SailCay Pro
-
-This repository provides the pure static storefront template. For backend admin, inquiry storage, email notifications, MCP, multi-style themes and other full capabilities, upgrade to **SailCay Pro**: [https://sailcay.com/pricing](https://sailcay.com/pricing)
-
 ## Quick start
+
+Requirements: Node.js >= 22.12.0 and npm.
 
 ```bash
 npm install
@@ -56,6 +67,8 @@ npm run preview
 Optional environment variables: see [.env.example](./.env.example).
 
 ## Deploy to Cloudflare
+
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/SailCay/sailcay)
 
 This repository is ready for the Cloudflare **Deploy to Cloudflare** button:
 
@@ -95,10 +108,8 @@ Then run:
   npm run build
   npx wrangler deploy
 
-This is the SailCay lightweight storefront template; for inquiry storage, email, admin, MCP and database features, upgrade to SailCay Pro (https://sailcay.com/pricing). Tell me the final deployed URL.
+This is the SailCay lightweight storefront template. Tell me the final deployed URL.
 ```
-
-> Need the full backend (RFQ inbox, admin, email, MCP, multi-style themes)? Use **SailCay Pro**: https://sailcay.com/pricing
 
 ## Customize
 
@@ -114,8 +125,40 @@ This is the SailCay lightweight storefront template; for inquiry storage, email,
 
 All people, companies, testimonials and product claims in the demo data are **fictional sample content** — replace them before using this project for a real business.
 
+## Project structure
+
+| Path | Description |
+| --- | --- |
+| `src/pages/` | Page routes (home, catalog, inquiry, blog, FAQ, privacy & terms, etc.) |
+| `src/layouts/` | Global layout and page head |
+| `src/modules/` | Reusable storefront components (icons, FAQ, testimonials, etc.) |
+| `src/lib/` | Catalog, category, blog, media, SEO and inquiry state logic |
+| `src/data/demo-content.json` | Sample products, categories, posts, FAQs and page content |
+| `src/i18n/` | UI copy (English) |
+| `src/styles/global.css` | Design tokens and global styles |
+| `src/config/` | Official outbound links and public link config |
+| `public/` | Images, logos, favicons and static assets |
+| `store.config.ts` | Brand, site URL and feature flags |
+| `wrangler.jsonc` | Cloudflare Workers static asset config |
+
+## Contributing
+
+Issues and pull requests are welcome:
+
+1. Fork this repository and create a new branch.
+2. Run `npm run build` to make sure the build passes.
+3. Open a pull request describing what changed and how you verified it.
+
+This repository stays **lightweight and frontend-only** — please do not submit backend, database, inquiry persistence, email or MCP features (those belong to SailCay Pro). If you find this project useful, a Star is appreciated ⭐.
+
 ## Credit & license
 
 Code released under the [MIT License](./LICENSE). Demo photos are from Pexels (see [CREDITS.md](./CREDITS.md)); SailCay names, logos and brand assets remain the property of SailCay.
 
-Full backend capabilities, extra frontend styles, licensing and deployment support: [SailCay official site](https://sailcay.com).
+## Upgrade to SailCay Pro
+
+This repository is the **SailCay lightweight storefront template**, providing the base template styles and static storefront pages. For backend admin, inquiry storage, email notifications, MCP, multi-style themes, extra frontend styles, commercial licensing and deployment support, upgrade to **SailCay Pro**:
+
+- Pricing & upgrade: [https://sailcay.com/pricing](https://sailcay.com/pricing)
+- Official site: [https://sailcay.com](https://sailcay.com)
+- Contact: [contact@sailcay.com](mailto:contact@sailcay.com)
