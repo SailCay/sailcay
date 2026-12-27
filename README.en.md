@@ -85,7 +85,7 @@ npm run build
 npx wrangler deploy
 ```
 
-Set `SITE_URL` at build time if your deployed origin differs from `https://sailcay.pages.dev`.
+`SITE_URL` is used for absolute URLs in canonical tags, Open Graph, JSON-LD and sitemap.xml. Set `SITE_URL` to your own origin in `.env` or the build environment, e.g. `SITE_URL=https://your-domain.com`. It falls back to the placeholder `https://example.com` when unset.
 
 ## Deploy with an AI prompt (no docs reading needed)
 

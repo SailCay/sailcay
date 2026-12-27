@@ -1,10 +1,13 @@
 import { defineConfig } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
+import { loadEnv } from "vite";
 
-const site = (process.env.SITE_URL || "https://sailcay.pages.dev").replace(
-  /\/+$/,
-  "",
-);
+const env = loadEnv(process.env.NODE_ENV || "development", process.cwd(), "");
+const site = (
+  process.env.SITE_URL ||
+  env.SITE_URL ||
+  "https://example.com"
+).replace(/\/+$/, "");
 
 export default defineConfig({
   site,

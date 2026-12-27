@@ -85,7 +85,7 @@ npm run build
 npx wrangler deploy
 ```
 
-如果部署域名不是 `https://sailcay.pages.dev`，构建时设置 `SITE_URL`。
+`SITE_URL` 用于生成 canonical、Open Graph、JSON-LD 和 sitemap 中的绝对地址。可在 `.env` 或构建环境中将 `SITE_URL` 设为你的实际访问域名，例如 `SITE_URL=https://your-domain.com`；未设置时会使用占位域名 `https://example.com`。
 
 ### 方式二：复制中文 Prompt 给 AI Agent 自动部署
 

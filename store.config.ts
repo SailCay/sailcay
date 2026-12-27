@@ -7,8 +7,11 @@
  */
 const storeConfig = {
   site: {
-    /** Override with SITE_URL at build time when deploying to your own domain. */
-    url: "https://sailcay.pages.dev",
+    /**
+     * Placeholder origin used when SITE_URL is not set at build time.
+     * Set SITE_URL in the build environment or edit this to your own domain.
+     */
+    url: "https://example.com",
     defaultLocale: "en",
   },
   brand: {
