@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="public/logos/logo-dark.svg">
-    <img src="public/logos/logo-light.svg" alt="SailCay" width="360">
+    <img src="public/logos/logo-light.svg" alt="SailCay" width="220">
   </picture>
 </p>
 
@@ -157,7 +157,19 @@ Code released under the [MIT License](./LICENSE). Demo photos are from Pexels (s
 
 ## Upgrade to SailCay Pro
 
-This repository is the **SailCay lightweight storefront template**, providing the base template styles and static storefront pages. For backend admin, inquiry storage, email notifications, MCP, multi-style themes, extra frontend styles, commercial licensing and deployment support, upgrade to **SailCay Pro**:
+> [!TIP]
+> **This repository is the lightweight, frontend-only edition.** Need backend admin, inquiry persistence, email notifications, MCP, multi-theme support or extra frontend styles? Upgrade to **SailCay Pro** for the full feature set and commercial licensing.
+
+[![Upgrade to SailCay Pro](https://img.shields.io/badge/Upgrade_to-SailCay_Pro-127de2?style=for-the-badge)](https://sailcay.com/pricing)
+
+| Capability | Open source | SailCay Pro |
+| --- | :---: | :---: |
+| Static storefront templates & product catalog | ✅ | ✅ |
+| RFQ inquiry list | Client-side `localStorage` | Persistent storage + admin inbox |
+| Email notifications | — | ✅ |
+| MCP / AI agent integration | — | ✅ |
+| Multi-theme & extra frontend styles | — | ✅ |
+| Commercial licensing & deployment support | — | ✅ |
 
 - Pricing & upgrade: [https://sailcay.com/pricing](https://sailcay.com/pricing)
 - Official site: [https://sailcay.com](https://sailcay.com)

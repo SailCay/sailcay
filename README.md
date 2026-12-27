@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="public/logos/logo-dark.svg">
-    <img src="public/logos/logo-light.svg" alt="SailCay" width="360">
+    <img src="public/logos/logo-light.svg" alt="SailCay" width="220">
   </picture>
 </p>
 
@@ -157,7 +157,19 @@ npx wrangler deploy
 
 ## 升级 SailCay Pro
 
-本仓库是 **SailCay 轻量前台模板**，仅提供基础模板样式和静态前台页面。如果需要后端管理、询盘存储、邮箱通知、MCP、多主题切换、更多前台样式、商业授权和部署支持等完整能力，请升级 **SailCay Pro**：
+> [!TIP]
+> **本仓库只是轻量纯前台版。** 需要后台管理、询盘持久化、邮箱通知、MCP、多主题切换或更多前台样式？请升级 **SailCay Pro** 获取完整能力与商业授权。
+
+[![Upgrade to SailCay Pro](https://img.shields.io/badge/Upgrade_to-SailCay_Pro-127de2?style=for-the-badge)](https://sailcay.com/zh/pricing)
+
+| 能力 | 开源版 | SailCay Pro |
+| --- | :---: | :---: |
+| 静态前台模板与产品目录 | ✅ | ✅ |
+| RFQ 询盘清单 | 客户端 `localStorage` | 持久化存储 + 后台收件箱 |
+| 邮箱通知 | — | ✅ |
+| MCP / AI Agent 集成 | — | ✅ |
+| 多主题与更多前台样式 | — | ✅ |
+| 商业授权与部署支持 | — | ✅ |
 
 - 定价与升级：[https://sailcay.com/zh/pricing](https://sailcay.com/zh/pricing)
 - 官方网站：[https://sailcay.com](https://sailcay.com)
