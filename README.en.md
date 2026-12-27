@@ -33,13 +33,13 @@
 
 ## Template screenshots
 
-![SailCay homepage](docs/screenshots/home.webp?v=20261227)
+![SailCay homepage](docs/screenshots/home-hardware.webp)
 
 | Product catalog | Product detail |
 | --- | --- |
-| ![Product catalog](docs/screenshots/catalog.webp?v=20261227) | ![Product detail](docs/screenshots/product.webp?v=20261227) |
+| ![Product catalog](docs/screenshots/catalog-hardware.webp) | ![Product detail](docs/screenshots/product-hardware.webp) |
 
-![RFQ inquiry list](docs/screenshots/inquiry.webp?v=20261227)
+![RFQ inquiry list](docs/screenshots/inquiry-hardware.webp)
 
 > Screenshots show the SailCay template pages with sample data; this repository ships the same base storefront style.
 
