@@ -4,6 +4,7 @@ import ContactForm from "@modules/layout/components/ContactForm.astro";
 import {
   getStoreSettings,
   resolveContactInbox,
+  socialLinksFromSettings,
 } from "@lib/store-settings";
 import { buildWhatsAppUrl, whatsappDisplayLabel } from "@lib/whatsapp";
 import { t } from "../i18n";
@@ -15,6 +16,7 @@ const contactEmail = resolveContactInbox(settings.contactEmail);
 const supportHours = settings.supportHours || "";
 const whatsappUrl = buildWhatsAppUrl(settings.whatsapp, t("common.whatsappMessage"));
 const whatsappLabel = whatsappDisplayLabel(settings.whatsapp, t("common.chatWhatsApp"));
+const socialLinks = socialLinksFromSettings(settings);
 ---
 
 <Layout
@@ -46,7 +48,7 @@ const whatsappLabel = whatsappDisplayLabel(settings.whatsapp, t("common.chatWhat
           {settings.phone && settings.phone !== settings.whatsapp && (
             <div>
               <dt>{t("contact.phone")}</dt>
-              <dd>{settings.phone}</dd>
+              <dd><a href={`tel:${settings.phone.replace(/[^\d+]/g, "")}`}>{settings.phone}</a></dd>
             </div>
           )}
           {whatsappUrl && (
@@ -69,6 +71,18 @@ const whatsappLabel = whatsappDisplayLabel(settings.whatsapp, t("common.chatWhat
             <div>
               <dt>{t("contact.hours")}</dt>
               <dd>{supportHours}</dd>
+            </div>
+          )}
+          {socialLinks.length > 0 && (
+            <div>
+              <dt>Social</dt>
+              <dd class="contact-social">
+                {socialLinks.map((link) => (
+                  <a href={link.href} target="_blank" rel="noopener noreferrer">
+                    {link.label}
+                  </a>
+                ))}
+              </dd>
             </div>
           )}
         </dl>
@@ -158,6 +172,11 @@ const whatsappLabel = whatsappDisplayLabel(settings.whatsapp, t("common.chatWhat
     color: var(--color-accent);
     text-decoration: underline;
     text-underline-offset: 0.15em;
+  }
+  .contact-social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 0.8rem;
   }
   .contact-card__cta {
     margin-top: 1.6rem;

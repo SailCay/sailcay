@@ -20,19 +20,21 @@ const storeConfig = {
       "Reliable OEM/ODM manufacturing partner for global buyers — factory-direct pricing, strict quality control and on-time delivery.",
     contactEmail: "contact@sailcay.com",
     supportHours: "Mon–Sat, 9:00–18:00 (GMT+8)",
-    phone: "",
+    /** Demo / template placeholders. Replace with real details before launch. */
+    phone: "+86 21 5550 0100",
     /**
      * WhatsApp contact. Accepts a phone number with country code in any
      * format (e.g. "+86 138 0000 0000") or a full https://wa.me/... link.
      * Leave empty to hide every WhatsApp entry point on the site.
      */
-    whatsapp: "",
-    address: "",
+    whatsapp: "https://wa.me/8619531306698?s=p",
+    address: "No. 188 Sample Road, Pudong, Shanghai, China",
     social: {
-      instagram: "",
-      facebook: "",
-      tiktok: "",
-      twitter: "",
+      instagram: "https://www.instagram.com/sailcay",
+      facebook: "https://www.facebook.com/sailcay",
+      tiktok: "https://www.tiktok.com/@sailcay",
+      twitter: "https://x.com/sailcay",
+      youtube: "https://www.youtube.com/@sailcay",
     },
   },
   media: {

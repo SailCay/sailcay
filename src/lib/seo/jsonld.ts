@@ -20,6 +20,7 @@ export function organizationLd(
   if (settings.facebookUrl) sameAs.push(settings.facebookUrl);
   if (settings.tiktokUrl) sameAs.push(settings.tiktokUrl);
   if (settings.twitterUrl) sameAs.push(settings.twitterUrl);
+  if (settings.youtubeUrl) sameAs.push(settings.youtubeUrl);
 
   const ld: Record<string, unknown> = {
     "@context": "https://schema.org",

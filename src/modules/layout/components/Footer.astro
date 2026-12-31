@@ -128,7 +128,7 @@ const companyLinks = [
           settings.phone && settings.phone !== settings.whatsapp && (
             <li>
               <span class="site-footer__label">{t("footer.phone")}</span>
-              <span>{settings.phone}</span>
+              <a href={`tel:${settings.phone.replace(/[^\d+]/g, "")}`}>{settings.phone}</a>
             </li>
           )
         }

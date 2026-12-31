@@ -11,7 +11,6 @@ import Breadcrumbs from "@modules/layout/components/Breadcrumbs.astro";
 import Footer from "@modules/layout/components/Footer.astro";
 import Nav from "@modules/layout/components/Nav.astro";
 import InquirySidebar from "@modules/layout/components/InquirySidebar.astro";
-import WhatsAppButton from "@modules/common/WhatsAppButton.astro";
 import "@styles/global.css";
 import { buildBreadcrumbs, type BreadcrumbCrumb } from "@lib/breadcrumbs";
 import { buildMediaUrl } from "@lib/media";
@@ -189,7 +188,6 @@ for (const block of extraJsonLd) {
       </main>
       <Footer />
       <InquirySidebar />
-      <WhatsAppButton />
     </div>
 
     {

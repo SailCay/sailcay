@@ -18,6 +18,7 @@ export type StoreSettingsPublic = {
   facebookUrl: string | null;
   tiktokUrl: string | null;
   twitterUrl: string | null;
+  youtubeUrl: string | null;
   announcementEnabled: boolean;
   announcementText: string | null;
   announcementLink: string | null;
@@ -35,6 +36,7 @@ export const DEFAULT_STORE_SETTINGS: StoreSettingsPublic = {
   facebookUrl: publicConfig.brand.social.facebook || null,
   tiktokUrl: publicConfig.brand.social.tiktok || null,
   twitterUrl: publicConfig.brand.social.twitter || null,
+  youtubeUrl: publicConfig.brand.social.youtube || null,
   announcementEnabled: true,
   announcementText:
     "Open-source frontend demo — tell us what you need and we will reply within 1 business day.",
@@ -55,7 +57,12 @@ export function resolveContactInbox(
   );
 }
 
-export type SocialNetwork = "instagram" | "facebook" | "tiktok" | "twitter";
+export type SocialNetwork =
+  | "instagram"
+  | "facebook"
+  | "tiktok"
+  | "twitter"
+  | "youtube";
 
 export type SocialLink = {
   key: SocialNetwork;
@@ -75,5 +82,7 @@ export function socialLinksFromSettings(
     links.push({ key: "tiktok", label: "TikTok", href: settings.tiktokUrl });
   if (settings.twitterUrl)
     links.push({ key: "twitter", label: "X", href: settings.twitterUrl });
+  if (settings.youtubeUrl)
+    links.push({ key: "youtube", label: "YouTube", href: settings.youtubeUrl });
   return links;
 }
