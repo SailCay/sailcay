@@ -102,22 +102,18 @@ const partCode = (index: number) => `HW-${String(index + 1).padStart(2, "0")}`;
   description={storeSettings.tagline || publicConfig.brand.tagline}
   jsonLd={homeJsonLd}
 >
-  <!-- Full-bleed video hero with quick part lookup -->
+  <!-- Full-bleed still hero with quick part lookup -->
   <section class="hw-hero">
     <figure class="hw-hero__media" aria-hidden="true">
-      <video
-        class="hw-hero__video"
-        data-hw-hero-video
-        autoplay
-        muted
-        loop
-        playsinline
-        preload="metadata"
-        poster="/images/site/hero-tools-poster.webp"
-        tabindex="-1"
-      >
-        <source src="/videos/hardware-hero-720.mp4" type="video/mp4" />
-      </video>
+      <img
+        class="hw-hero__image"
+        src="/images/site/hero-tools-poster.webp"
+        alt=""
+        width="1920"
+        height="1080"
+        fetchpriority="high"
+        decoding="async"
+      />
       <div class="hw-hero__shade"></div>
     </figure>
     <div class="page-width hw-hero__grid">
@@ -393,27 +389,10 @@ const partCode = (index: number) => `HW-${String(index + 1).padStart(2, "0")}`;
   </section>
 </Layout>
 
-<script>
-  const heroVideo = document.querySelector<HTMLVideoElement>("[data-hw-hero-video]");
-  if (heroVideo) {
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const syncPlayback = () => {
-      if (reduceMotion.matches) {
-        heroVideo.pause();
-        heroVideo.currentTime = 0;
-      } else {
-        void heroVideo.play().catch(() => {});
-      }
-    };
-    syncPlayback();
-    reduceMotion.addEventListener?.("change", syncPlayback);
-  }
-</script>
-
 <style>
   .hw-hero { position: relative; display: flex; align-items: center; min-height: clamp(35rem, 58vw, 46rem); overflow: hidden; background: #111315; color: #f4f4f0; }
   .hw-hero__media { position: absolute; inset: 0; margin: 0; }
-  .hw-hero__video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 54%; filter: contrast(1.05) saturate(.9); }
+  .hw-hero__image { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 54%; filter: contrast(1.05) saturate(.9); }
   .hw-hero__shade {
     position: absolute;
     inset: 0;
@@ -439,7 +418,7 @@ const partCode = (index: number) => `HW-${String(index + 1).padStart(2, "0")}`;
   .hw-specs dd { margin: .22rem 0 0; font-family: var(--font-display); font-size: 1rem; font-weight: 700; color: #fff; }
   @media (max-width: 760px) {
     .hw-hero { min-height: 0; align-items: flex-start; }
-    .hw-hero__video { object-position: 58% 50%; }
+    .hw-hero__image { object-position: 58% 50%; }
     .hw-hero__shade {
       background:
         linear-gradient(180deg, rgba(14, 16, 18, .86) 0%, rgba(14, 16, 18, .68) 36%, rgba(14, 16, 18, .86) 100%),

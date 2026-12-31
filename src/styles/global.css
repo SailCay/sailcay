@@ -254,7 +254,7 @@
     font-size: 0.68rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: rgba(18, 23, 29, 0.5);
+    color: var(--color-ink-soft);
   }
 
   .breadcrumbs__item {
