@@ -17,7 +17,7 @@
 
 **中文 | [English](./README.en.md)**
 
-**在线预览**：[https://demo.sailcay.com/](https://demo.sailcay.com/)
+**在线预览**：[https://demo.sailcay.com/](https://demo.sailcay.com/)（SailCay Pro 完整版演示；开源版本身没有独立线上实例，`npm run dev` 即可本地查看）
 
 ## 目录
 

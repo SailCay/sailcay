@@ -17,7 +17,7 @@
 
 **Lightweight, frontend-only B2B website template** built with Astro and Tailwind CSS. Fork it, replace the demo content, and deploy a fast static catalog + RFQ landing site anywhere.
 
-**Live Demo**: [https://demo.sailcay.com/](https://demo.sailcay.com/)
+**Live Demo**: [https://demo.sailcay.com/](https://demo.sailcay.com/) — the full SailCay Pro demo. The open-source edition has no separate hosted instance; run `npm run dev` to view it locally.
 
 ## Table of contents
 
