@@ -52,6 +52,7 @@
 - 博客、FAQ、公司内容页（`/page/about`、`/page/oem-odm`、`/page/quality`）、隐私政策与服务条款
 - SEO：canonical、Open Graph、JSON-LD（Organization / Product / Breadcrumb）、sitemap、robots.txt
 - 100% 静态输出——不需要服务器运行时或数据库
+- 技术栈与 SailCay Pro 前台对齐：Astro 7 + Tailwind CSS v4 + TypeScript 严格模式、字体自托管（无外部 Google Fonts 请求）、Cloudflare 静态资源 Worker 部署
 
 ## 快速开始
 

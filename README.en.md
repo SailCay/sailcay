@@ -52,6 +52,7 @@
 - Blog, FAQ, company content pages (`/page/about`, `/page/oem-odm`, `/page/quality`), privacy & terms
 - SEO: canonical URLs, Open Graph, JSON-LD (Organization / Product / Breadcrumb), sitemap, robots.txt
 - 100% static output — no server runtime or database required
+- Frontend stack aligned with SailCay Pro: Astro 7 + Tailwind CSS v4 + strict TypeScript, self-hosted fonts (no external Google Fonts requests), Cloudflare static-assets Worker deployment
 
 ## Quick start
 

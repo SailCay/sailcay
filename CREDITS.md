@@ -17,3 +17,7 @@ All photos in this folder are downloaded from Pexels (https://www.pexels.com) un
 
 - `public/images/site/hero-tools-poster.webp` — first frame from Coverr video "Close-up shot of bits and drive sockets in a toolbox": https://coverr.co/videos/close-up-shot-of-bits-and-drive-sockets-in-a-toolbox-ignhahb9di
   - Free for personal and commercial use, no attribution required (credited for traceability): https://coverr.co/license
+
+## Fonts
+
+Self-hosted web fonts in `public/fonts/` (SIL Open Font License 1.1): IBM Plex Sans, IBM Plex Sans Condensed, Inter, JetBrains Mono.

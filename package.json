@@ -11,21 +11,26 @@
     "preview": "astro preview",
     "deploy": "npx wrangler deploy",
     "astro": "astro",
-    "check": "astro check"
+    "check": "astro check",
+    "typecheck": "astro check",
+    "quality": "npm run typecheck && npm run lint && npm run build",
+    "lint": "eslint . --max-warnings=0 --ignore-pattern dist --ignore-pattern .astro --ignore-pattern .wrangler --ignore-pattern .cloudflare --ignore-pattern node_modules"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.18",
-    "astro": "6.1.1",
+    "astro": "7.5.3",
     "clsx": "^2.1.1",
     "marked": "^18.0.9",
     "nanostores": "^1.1.0"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.10",
+    "@astrojs/check": "0.9.12",
     "tailwindcss": "^4.1.18",
-    "typescript": "^5.9.3"
-  },
-  "overrides": {
-    "vite": "7.3.6"
+    "typescript": "^5.9.3",
+    "wrangler": "4.177.0",
+    "@typescript-eslint/eslint-plugin": "^8.56.0",
+    "@typescript-eslint/parser": "^8.54.0",
+    "eslint": "^9.39.2",
+    "eslint-plugin-astro": "^1.5.0"
   }
 }

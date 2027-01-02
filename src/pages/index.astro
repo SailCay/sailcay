@@ -25,9 +25,6 @@ const allProducts = listProducts();
 const featured = [...allProducts]
   .sort((a, b) => Number(b.featured) - Number(a.featured))
   .slice(0, 4);
-const heroProduct = featured[0] ?? allProducts[0];
-const productCount = allProducts.length;
-
 const categoryList = listRootCategoriesForStorefront()
   .slice(0, 6)
   .map((c) => ({
